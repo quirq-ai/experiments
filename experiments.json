@@ -20,6 +20,11 @@
       "stack": "Next.js",
       "updated": "2026-08-29"
     },
+    "borivali-3d": {
+      "description": "Borivali, Mumbai in 3D: every OpenStreetMap building, road and railway in a 2 by 2.2 mile box, raised to its height in the browser with three.js.",
+      "stack": "HTML",
+      "updated": "2026-12-14"
+    },
     "brand-dna-visualization": {
       "description": "Brand DNA: explore the colors, stories, voice and visual world behind a brand.",
       "stack": "Next.js",

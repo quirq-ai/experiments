@@ -53,10 +53,11 @@ Descriptions and stack labels live in [`experiments.json`](experiments.json): ed
 ## Index
 
 <!-- index:start -->
-29 experiments, most recently changed first.
+30 experiments, most recently changed first.
 
 | Experiment | What it is | Stack | Source | Updated |
 | --- | --- | --- | --- | --- |
+| [borivali-3d](https://github.com/quirq-ai/experiments/tree/borivali-3d) | Borivali, Mumbai in 3D: every OpenStreetMap building, road and railway in a 2 by 2.2 mile box, raised to its height in the browser with three.js. | HTML |  | 2026-12-14 |
 | [quantum-lab](https://github.com/quirq-ai/experiments/tree/quantum-lab) | Quantum Lab is seven hands-on quantum mechanics experiments, with the Schrödinger equation solved live in the browser. | HTML |  | 2026-11-10 |
 | [research-posts](https://github.com/quirq-ai/experiments/tree/research-posts) | Your agent activity, in one place. | Next.js |  | 2026-10-30 |
 | [rea](https://github.com/quirq-ai/experiments/tree/rea) | REA: reverse engineer anything from the terminal or an agent, through one CLI and MCP server. | TypeScript | [morluto/rea](https://github.com/morluto/rea) (pointer) | 2026-10-13 |

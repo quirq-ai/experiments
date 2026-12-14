@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Borivali in 3D</title>
+<style>
+  :root {
+    --ink: #1c2118;
+    --muted: #5f6759;
+    --dim: #8a9184;
+    --line: rgba(28, 33, 24, 0.12);
+    --glass: rgba(250, 251, 248, 0.88);
+    --lime: #83d63a;
+    --lime-deep: hsl(92, 60%, 28%);
+    --radius: 14px;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e9ece5; color: var(--ink); font: 13px/1.45 var(--sans); -webkit-font-smoothing: antialiased; }
+  canvas#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 34px rgba(30, 40, 20, 0.14);
+  }
+  .eyebrow { font: 600 10.5px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--lime-deep); }
+
+  .panel {
+    position: fixed; top: 16px; left: 16px; width: min(300px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px); overflow-y: auto; padding: 18px; z-index: 2;
+  }
+  .panel h1 { margin: 8px 0 4px; font-size: 21px; font-weight: 680; letter-spacing: -0.015em; }
+  .panel .sub { margin: 0; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 4px; }
+  .stat b { display: block; font-size: 17px; font-weight: 680; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 11.5px; }
+
+  .section { margin-top: 16px; }
+  .label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; margin-bottom: 7px; }
+  .label output { font: 12px var(--mono); color: var(--muted); }
+
+  .search { position: relative; }
+  .search input {
+    width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.9); font: inherit; color: var(--ink); outline: none;
+  }
+  .search input:focus { border-color: var(--lime-deep); box-shadow: 0 0 0 3px rgba(131, 214, 58, 0.25); }
+  .results { list-style: none; margin: 6px 0 0; padding: 0; }
+  .results button {
+    all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; gap: 8px;
+    width: 100%; padding: 6px 8px; border-radius: 8px;
+  }
+  .results button:hover, .results button:focus-visible { background: rgba(131, 214, 58, 0.16); }
+  .results .meta { color: var(--dim); font: 11px var(--mono); white-space: nowrap; }
+  .results .none { color: var(--dim); padding: 4px 8px; }
+
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); background: rgba(28, 33, 24, 0.06); border-radius: 10px; padding: 3px; gap: 3px; }
+  .seg button {
+    appearance: none; border: 0; background: transparent; color: var(--muted); cursor: pointer;
+    font: 600 12px var(--sans); padding: 7px 4px; border-radius: 8px;
+  }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+  .seg button:focus-visible, .btn:focus-visible { outline: 2px solid var(--lime-deep); outline-offset: 1px; }
+
+  .legend { margin-top: 10px; display: grid; gap: 5px; }
+  .legend .row { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .legend .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; border: 1px solid rgba(0, 0, 0, 0.08); }
+  .legend .row b { margin-left: auto; font: 11px var(--mono); color: var(--dim); font-weight: 400; }
+  .check { cursor: pointer; align-items: center; }
+  .check input { accent-color: var(--lime-deep); width: 16px; height: 16px; margin: 0; cursor: pointer; }
+  .ramp { height: 10px; border-radius: 5px; border: 1px solid rgba(0, 0, 0, 0.06); }
+  .ramp-labels { display: flex; justify-content: space-between; font: 11px var(--mono); color: var(--dim); margin-top: 4px; }
+
+  input[type="range"] { width: 100%; accent-color: var(--lime-deep); }
+
+  .buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .btn {
+    appearance: none; cursor: pointer; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.85);
+    color: var(--ink); font: 600 12px var(--sans); padding: 8px 6px; border-radius: 10px;
+  }
+  .btn:hover { background: #fff; }
+  .btn[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: #0c1607; }
+  .hint { margin: 14px 0 0; color: var(--dim); font-size: 12px; }
+
+  .card { position: fixed; top: 16px; right: 16px; width: min(300px, calc(100vw - 32px)); padding: 16px 18px; z-index: 2; }
+  .card[hidden] { display: none; }
+  .card h2 { margin: 7px 28px 10px 0; font-size: 17px; line-height: 1.25; font-weight: 680; }
+  .card dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; }
+  .card dt { color: var(--muted); }
+  .card dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .card dd small { display: block; color: var(--dim); font-size: 11.5px; }
+  .card a { display: inline-block; margin-top: 12px; color: var(--lime-deep); font-weight: 600; text-decoration: none; }
+  .card a:hover { text-decoration: underline; }
+  .close { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 8px; border: 0; background: transparent; cursor: pointer; color: var(--muted); font-size: 18px; line-height: 1; }
+  .close:hover { background: rgba(0, 0, 0, 0.06); }
+
+  .tip {
+    position: fixed; pointer-events: none; z-index: 3; padding: 6px 9px; border-radius: 8px;
+    background: rgba(20, 24, 18, 0.88); color: #f2f5ee; font-size: 12px; white-space: nowrap; transform: translate(12px, 12px);
+  }
+  .tip[hidden] { display: none; }
+  .tip span { color: #b9c2b3; }
+
+  .hud { position: fixed; right: 16px; bottom: 34px; display: flex; align-items: flex-end; gap: 10px; z-index: 2; }
+  .scale { padding: 8px 10px; font: 11px var(--mono); color: var(--muted); }
+  .scale .bar { height: 6px; border: 2px solid var(--ink); border-top: 0; margin-top: 3px; }
+  .compass { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; padding: 0; }
+  .compass svg { width: 30px; height: 30px; transition: none; }
+
+  .credit { position: fixed; right: 16px; bottom: 10px; z-index: 2; font-size: 11px; color: var(--muted); }
+  .credit a { color: inherit; }
+
+  .loading { position: fixed; inset: 0; display: grid; place-items: center; z-index: 5; background: #e9ece5; font-weight: 600; color: var(--muted); }
+  .loading[hidden] { display: none; }
+
+  @media (max-width: 700px) {
+    .card { top: auto; bottom: 90px; }
+    .panel { max-height: 46vh; }
+  }
+</style>
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+</script>
+</head>
+<body>
+<canvas id="scene" tabindex="0" aria-label="3D model of the buildings of Borivali, Mumbai"></canvas>
+
+<aside class="panel glass" aria-label="Controls">
+  <div class="eyebrow">OpenStreetMap · Mumbai</div>
+  <h1>Borivali in 3D</h1>
+  <p class="sub">Every mapped building in a box about 2 by 2.2 miles, from Kandivali West in the south to Dahisar in the north.</p>
+
+  <div class="stats">
+    <div class="stat"><b id="stat-count">0</b><span>buildings</span></div>
+    <div class="stat"><b id="stat-real">0</b><span>real heights</span></div>
+    <div class="stat"><b id="stat-tall">0</b><span>tallest</span></div>
+  </div>
+
+  <div class="section search">
+    <div class="label"><span>Find a building</span></div>
+    <input id="search" type="search" placeholder="Society, school, road..." autocomplete="off" aria-controls="results" />
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </div>
+
+  <div class="section">
+    <div class="label"><span>Colour by</span></div>
+    <div class="seg" role="group" aria-label="Colour buildings by">
+      <button type="button" data-mode="height" aria-pressed="true">Height</button>
+      <button type="button" data-mode="type" aria-pressed="false">Type</button>
+      <button type="button" data-mode="source" aria-pressed="false">Data</button>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="section" id="roads-section">
+    <label class="label check"><span>Roads and railways</span><input type="checkbox" id="roads-on" checked /></label>
+    <div class="legend" id="road-legend"></div>
+  </div>
+
+  <div class="section">
+    <div class="label"><label for="exag">Height scale</label><output id="exag-out" for="exag">×1</output></div>
+    <input id="exag" type="range" min="1" max="4" step="0.25" value="1" />
+  </div>
+
+  <div class="section buttons">
+    <button type="button" class="btn" id="btn-reset">Reset</button>
+    <button type="button" class="btn" id="btn-top">Top down</button>
+    <button type="button" class="btn" id="btn-spin" aria-pressed="false">Spin</button>
+  </div>
+
+  <p class="hint">Drag to move. Shift-drag or right-drag to turn and tilt. Scroll to zoom. Click a building for details, double-click to fly to it.</p>
+</aside>
+
+<section class="card glass" id="card" hidden aria-live="polite">
+  <button type="button" class="close" id="card-close" aria-label="Close">×</button>
+  <div class="eyebrow" id="card-cat"></div>
+  <h2 id="card-name"></h2>
+  <dl id="card-rows"></dl>
+  <a id="card-link" target="_blank" rel="noopener">Open in OpenStreetMap ↗</a>
+</section>
+
+<div class="tip" id="tip" hidden></div>
+
+<div class="hud">
+  <div class="scale glass" aria-hidden="true"><span id="scale-label">200 m</span><div class="bar" id="scale-bar"></div></div>
+  <button type="button" class="compass glass" id="compass" aria-label="Turn north up">
+    <svg viewBox="-15 -15 30 30" id="compass-needle" aria-hidden="true">
+      <path d="M0 -12 L5 2 L0 -1 L-5 2 Z" fill="#c2412d" />
+      <path d="M0 12 L5 2 L0 -1 L-5 2 Z" fill="#9aa292" />
+    </svg>
+  </button>
+</div>
+
+<div class="credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL</div>
+
+<div class="loading" id="loading">Loading the 3D engine...</div>
+
+<script src="buildings.js"></script>
+<script src="roads.js"></script>
+<script>
+  // If three.js cannot load from the CDN, say so instead of leaving a blank page.
+  setTimeout(() => {
+    if (!window.__ready) document.getElementById("loading").textContent =
+      "Could not load the 3D engine (three.js from cdn.jsdelivr.net). Check your connection and reload.";
+  }, 12000);
+</script>
+<script type="module">
+import * as THREE from "three";
+import { MapControls } from "three/addons/controls/MapControls.js";
+
+const D = window.BORIVALI;
+const B = D.buildings;
+const FLOOR = D.meta.floor;
+const [boxX0, boxY0, boxX1, boxY1] = D.meta.box;
+const $ = (id) => document.getElementById(id);
+
+/* ---------- Renderer, scene, camera ---------- */
+
+const canvas = $("scene");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicDepthBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const BG = new THREE.Color("#e9ece5");
+const scene = new THREE.Scene();
+scene.background = BG;
+scene.fog = new THREE.Fog(BG, 4200, 10000);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 2, 20000);
+
+scene.add(new THREE.HemisphereLight("#f4f7ff", "#b8b19f", 1.5));
+const sun = new THREE.DirectionalLight("#fff4e2", 2.3);
+sun.position.set(-1700, 2700, 1300); // afternoon sun from the south-west
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -2400, right: 2400, top: 2400, bottom: -2400, near: 500, far: 7500 });
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.8;
+scene.add(sun);
+
+/* ---------- Ground, study box, grid ---------- */
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(30000, 30000), new THREE.MeshStandardMaterial({ color: "#e1e3d9", roughness: 1 }));
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.6;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const boxW = boxX1 - boxX0, boxH = boxY1 - boxY0;
+const lot = new THREE.Mesh(new THREE.PlaneGeometry(boxW, boxH), new THREE.MeshStandardMaterial({ color: "#d9dccf", roughness: 1 }));
+lot.rotation.x = -Math.PI / 2;
+lot.position.set((boxX0 + boxX1) / 2, -0.3, -(boxY0 + boxY1) / 2);
+lot.receiveShadow = true;
+scene.add(lot);
+
+const grid = new THREE.GridHelper(4000, 16, "#9ea396", "#9ea396");
+grid.material.transparent = true;
+grid.material.opacity = 0.22;
+grid.position.y = -0.2;
+scene.add(grid);
+
+const edge = new THREE.LineLoop(
+  new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(boxX0, 0.2, -boxY0), new THREE.Vector3(boxX1, 0.2, -boxY0),
+    new THREE.Vector3(boxX1, 0.2, -boxY1), new THREE.Vector3(boxX0, 0.2, -boxY1),
+  ]),
+  new THREE.LineBasicMaterial({ color: "#6f7a5f" })
+);
+scene.add(edge);
+
+/* ---------- Buildings: one merged mesh ----------
+   Footprints are in local metres (x east, y north). In the scene, x stays east,
+   y is up, and z points south, so a footprint point (x, y) sits at (x, h, -y).
+   Outer rings are wound counter-clockwise and holes clockwise, so every wall's
+   outward normal is to the right of its edge direction. */
+
+const pos = [];
+const nor = [];
+const owner = []; // triangle index -> building index, for picking
+const rec = new Array(B.length);
+
+function ring(flat) {
+  const pts = [];
+  for (let i = 0; i < flat.length; i += 2) pts.push(new THREE.Vector2(flat[i] / 10, flat[i + 1] / 10));
+  return pts;
+}
+function vert(x, y, northing) { pos.push(x, y, -northing); }
+
+B.forEach((b, bi) => {
+  const vStart = pos.length / 3;
+  const h = b.h;
+  let sx = 0, sy = 0, n = 0, rMax = 0;
+  for (const part of b.p) {
+    const outer = ring(part[0]);
+    if (THREE.ShapeUtils.area(outer) < 0) outer.reverse();
+    const holes = part.slice(1).map(ring).map((r) => (THREE.ShapeUtils.area(r) > 0 ? r.reverse() : r));
+    for (const p of outer) { sx += p.x; sy += p.y; n++; }
+
+    for (const r of [outer, ...holes]) {
+      for (let i = 0; i < r.length; i++) {
+        const a = r[i], c = r[(i + 1) % r.length];
+        const dx = c.x - a.x, dy = c.y - a.y;
+        const len = Math.hypot(dx, dy);
+        if (len < 1e-6) continue;
+        const nx = dy / len, nz = dx / len;
+        vert(a.x, 0, a.y); vert(c.x, 0, c.y); vert(c.x, h, c.y);
+        vert(a.x, 0, a.y); vert(c.x, h, c.y); vert(a.x, h, a.y);
+        for (let k = 0; k < 6; k++) nor.push(nx, 0, nz);
+        owner.push(bi, bi);
+      }
+    }
+
+    const all = outer.concat(...holes);
+    for (const [i0, i1, i2] of THREE.ShapeUtils.triangulateShape(outer, holes)) {
+      let p0 = all[i0], p1 = all[i1], p2 = all[i2];
+      if ((p1.x - p0.x) * (p2.y - p0.y) - (p2.x - p0.x) * (p1.y - p0.y) < 0) [p1, p2] = [p2, p1];
+      vert(p0.x, h, p0.y); vert(p1.x, h, p1.y); vert(p2.x, h, p2.y);
+      nor.push(0, 1, 0, 0, 1, 0, 0, 1, 0);
+      owner.push(bi);
+    }
+  }
+  const cx = sx / n, cy = sy / n;
+  for (const part of b.p) {
+    const f = part[0];
+    for (let i = 0; i < f.length; i += 2) rMax = Math.max(rMax, Math.hypot(f[i] / 10 - cx, f[i + 1] / 10 - cy));
+  }
+  rec[bi] = { vStart, vCount: pos.length / 3 - vStart, x: cx, z: -cy, r: rMax };
+});
+
+const colors = new Float32Array(pos.length);
+const geom = new THREE.BufferGeometry();
+geom.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+geom.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+geom.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+geom.computeBoundingSphere();
+geom.computeBoundingBox();
+
+const mesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0 }));
+mesh.castShadow = true;
+mesh.receiveShadow = true;
+scene.add(mesh);
+
+/* ---------- Roads and railways ----------
+   Centrelines become flat ribbons just above the ground. Flyovers and the metro
+   viaducts become raised decks on pillars; a flyover end that meets no other
+   raised way ramps down to the ground. */
+
+const ROADS = window.BORIVALI_ROADS ? window.BORIVALI_ROADS.roads : [];
+const ROAD_STYLE = {
+  service: { w: 4.5, y: 0.05, color: "#f2f0e8", label: "Service road" },
+  minor: { w: 7, y: 0.1, color: "#fbfaf6", label: "Street" },
+  medium: { w: 12, y: 0.15, color: "#fbefcc", label: "Main road" },
+  major: { w: 19, y: 0.2, color: "#f3d27a", label: "Highway or arterial road" },
+  rail: { w: 3.2, y: 0.25, color: "#676a62", label: "Railway track" },
+  metro: { w: 9, y: 0.25, color: "#c3c7bd", label: "Metro viaduct" },
+};
+const DECK_HEIGHT = { 1: 6.5, 2: 13 };
+const DECK_DEPTH = 1.4;
+const UP = [0, 1, 0];
+
+function roadPoints(r) {
+  const pts = [];
+  for (let i = 0; i < r.p.length; i += 2) {
+    const x = r.p[i] / 10, y = r.p[i + 1] / 10;
+    const last = pts[pts.length - 1];
+    if (!last || Math.hypot(x - last[0], y - last[1]) > 0.05) pts.push([x, y]);
+  }
+  return pts;
+}
+
+// Left and right edges of a ribbon, with mitred corners.
+function ribbon(pts, half) {
+  const L = [], R = [];
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    let d0x, d0y, d1x, d1y;
+    if (i > 0) { d0x = p[0] - pts[i - 1][0]; d0y = p[1] - pts[i - 1][1]; const l = Math.hypot(d0x, d0y); d0x /= l; d0y /= l; }
+    if (i < pts.length - 1) { d1x = pts[i + 1][0] - p[0]; d1y = pts[i + 1][1] - p[1]; const l = Math.hypot(d1x, d1y); d1x /= l; d1y /= l; }
+    if (i === 0) { d0x = d1x; d0y = d1y; }
+    if (i === pts.length - 1) { d1x = d0x; d1y = d0y; }
+    let nx = -(d0y + d1y), ny = d0x + d1x;
+    let l = Math.hypot(nx, ny);
+    if (l < 1e-6) { nx = -d1y; ny = d1x; l = 1; }
+    nx /= l; ny /= l;
+    const m = half / Math.max(nx * -d1y + ny * d1x, 0.5);
+    L.push([p[0] + nx * m, p[1] + ny * m]);
+    R.push([p[0] - nx * m, p[1] - ny * m]);
+  }
+  return { L, R };
+}
+
+const raisedEnds = new Map();
+for (const r of ROADS) {
+  if (!r.e) continue;
+  for (const k of [`${r.p[0]},${r.p[1]}`, `${r.p[r.p.length - 2]},${r.p[r.p.length - 1]}`]) raisedEnds.set(k, (raisedEnds.get(k) || 0) + 1);
+}
+
+const flatBuf = { pos: [], nor: [], col: [], owner: [] };
+const raisedBuf = { pos: [], nor: [], col: [], owner: [] };
+
+// Points are [x east, height, y north]; the scene's z is -north.
+function tri(g, a, b, c, n, color, ri) {
+  for (const q of [a, b, c]) { g.pos.push(q[0], q[1], -q[2]); g.nor.push(n[0], n[1], n[2]); g.col.push(color.r, color.g, color.b); }
+  g.owner.push(ri);
+}
+// A wall from 2D point a to c, facing to the right of that direction.
+function wall(g, a, c, ya0, ya1, yc0, yc1, color, ri) {
+  const dx = c[0] - a[0], dy = c[1] - a[1], len = Math.hypot(dx, dy);
+  if (len < 1e-6) return;
+  const n = [dy / len, 0, dx / len];
+  const A = [a[0], ya0, a[1]], Bq = [c[0], yc0, c[1]], C = [c[0], yc1, c[1]], Dq = [a[0], ya1, a[1]];
+  tri(g, A, Bq, C, n, color, ri);
+  tri(g, A, C, Dq, n, color, ri);
+}
+
+const roadLength = [], roadMid = [];
+const deckC = new THREE.Color(), sideC = new THREE.Color(), pillarC = new THREE.Color("#b3b6ac");
+
+ROADS.forEach((r, ri) => {
+  const st = ROAD_STYLE[r.k];
+  const pts = roadPoints(r);
+  const s = [0];
+  for (let i = 1; i < pts.length; i++) s.push(s[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const S = s[s.length - 1];
+  const at = (d) => {
+    let k = 1;
+    while (k < s.length - 1 && s[k] < d) k++;
+    const t = Math.min(1, Math.max(0, (d - s[k - 1]) / (s[k] - s[k - 1] || 1)));
+    return [pts[k - 1][0] + (pts[k][0] - pts[k - 1][0]) * t, pts[k - 1][1] + (pts[k][1] - pts[k - 1][1]) * t];
+  };
+  roadLength[ri] = S;
+  if (pts.length < 2) { roadMid[ri] = { x: pts[0][0], z: -pts[0][1] }; return; }
+  const mid = at(S / 2);
+  roadMid[ri] = { x: mid[0], z: -mid[1] };
+
+  const { L, R } = ribbon(pts, st.w / 2);
+  deckC.set(st.color);
+  if (!r.e) {
+    const y = st.y;
+    for (let i = 0; i < pts.length - 1; i++) {
+      tri(flatBuf, [R[i][0], y, R[i][1]], [R[i + 1][0], y, R[i + 1][1]], [L[i + 1][0], y, L[i + 1][1]], UP, deckC, ri);
+      tri(flatBuf, [R[i][0], y, R[i][1]], [L[i + 1][0], y, L[i + 1][1]], [L[i][0], y, L[i][1]], UP, deckC, ri);
+    }
+    return;
+  }
+
+  const H = DECK_HEIGHT[r.e];
+  const rampStart = r.e === 1 && (raisedEnds.get(`${r.p[0]},${r.p[1]}`) || 0) < 2;
+  const rampEnd = r.e === 1 && (raisedEnds.get(`${r.p[r.p.length - 2]},${r.p[r.p.length - 1]}`) || 0) < 2;
+  const ramp = Math.min(90, S / 2.5);
+  const hAt = (d) => H * Math.min(1, rampStart ? d / ramp : 1, rampEnd ? (S - d) / ramp : 1);
+  const hs = s.map(hAt);
+  sideC.copy(deckC).multiplyScalar(0.78);
+  for (let i = 0; i < pts.length - 1; i++) {
+    const y0 = hs[i] + 0.3, y1 = hs[i + 1] + 0.3;
+    const b0 = Math.max(0, y0 - DECK_DEPTH), b1 = Math.max(0, y1 - DECK_DEPTH);
+    tri(raisedBuf, [R[i][0], y0, R[i][1]], [R[i + 1][0], y1, R[i + 1][1]], [L[i + 1][0], y1, L[i + 1][1]], UP, deckC, ri);
+    tri(raisedBuf, [R[i][0], y0, R[i][1]], [L[i + 1][0], y1, L[i + 1][1]], [L[i][0], y0, L[i][1]], UP, deckC, ri);
+    wall(raisedBuf, R[i], R[i + 1], b0, y0, b1, y1, sideC, ri);
+    wall(raisedBuf, L[i + 1], L[i], b1, y1, b0, y0, sideC, ri);
+  }
+  for (let d = 16; d < S - 6; d += 32) {
+    const h = hAt(d) - DECK_DEPTH;
+    if (h < 2.5) continue;
+    const [px, py] = at(d), q = r.e === 2 ? 1.6 : 1.2;
+    const sq = [[px - q, py - q], [px + q, py - q], [px + q, py + q], [px - q, py + q]];
+    for (let j = 0; j < 4; j++) wall(raisedBuf, sq[j], sq[(j + 1) % 4], 0, h, 0, h, pillarC, ri);
+  }
+});
+
+function meshFrom(buf, cast) {
+  if (!buf.owner.length) return null;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(buf.pos, 3));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(buf.nor, 3));
+  g.setAttribute("color", new THREE.Float32BufferAttribute(buf.col, 3));
+  g.computeBoundingSphere();
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0 }));
+  m.userData.owner = buf.owner;
+  m.receiveShadow = true;
+  m.castShadow = cast;
+  scene.add(m);
+  return m;
+}
+const roadFlat = meshFrom(flatBuf, false);
+const roadRaised = meshFrom(raisedBuf, true);
+const roadMeshes = [roadFlat, roadRaised].filter(Boolean);
+const pickables = [mesh, ...roadMeshes];
+
+/* ---------- Colour modes ---------- */
+
+const HEIGHT_STOPS = [[0, "#f2ebd9"], [6, "#ecd29f"], [12, "#e3a464"], [24, "#cf6a4e"], [50, "#9a3c5e"], [110, "#4b2a5e"]].map(([v, c]) => [v, new THREE.Color(c)]);
+const CATEGORY_COLORS = ["#d3cec3", "#e6b67c", "#5b8fd6", "#8b7fca", "#45afa4", "#e06a6a", "#a39d8f"].map((c) => new THREE.Color(c));
+const SOURCE = [
+  { label: "Measured height", color: new THREE.Color("#2f7de1") },
+  { label: "From floor count", color: new THREE.Color("#45afa4") },
+  { label: "Estimated", color: new THREE.Color("#d6d1c6") },
+];
+const SELECT = new THREE.Color("#83d63a");
+
+function heightColor(h, out) {
+  for (let i = 1; i < HEIGHT_STOPS.length; i++) {
+    const [v1, c1] = HEIGHT_STOPS[i];
+    if (h <= v1 || i === HEIGHT_STOPS.length - 1) {
+      const [v0, c0] = HEIGHT_STOPS[i - 1];
+      return out.lerpColors(c0, c1, Math.min(1, Math.max(0, (h - v0) / (v1 - v0))));
+    }
+  }
+  return out.copy(HEIGHT_STOPS[0][1]);
+}
+
+let mode = "height";
+let selected = -1;
+const tmpColor = new THREE.Color();
+
+function baseColor(bi, out) {
+  const b = B[bi];
+  if (mode === "height") heightColor(b.h, out);
+  else if (mode === "type") out.copy(CATEGORY_COLORS[b.c]);
+  else out.copy(SOURCE[b.s].color);
+  // A small, stable brightness wobble so neighbours stay distinguishable.
+  const k = 0.95 + 0.1 * (((bi * 2654435761) >>> 0) % 1000) / 1000;
+  return out.multiplyScalar(k);
+}
+
+function paint(bi, color) {
+  const { vStart, vCount } = rec[bi];
+  for (let v = vStart; v < vStart + vCount; v++) {
+    colors[v * 3] = color.r; colors[v * 3 + 1] = color.g; colors[v * 3 + 2] = color.b;
+  }
+}
+
+function repaintAll() {
+  for (let bi = 0; bi < B.length; bi++) paint(bi, bi === selected ? SELECT : baseColor(bi, tmpColor));
+  const attr = geom.attributes.color;
+  attr.clearUpdateRanges();
+  attr.needsUpdate = true;
+}
+
+function repaintOne(bi) {
+  if (bi < 0) return;
+  paint(bi, bi === selected ? SELECT : baseColor(bi, tmpColor));
+  const attr = geom.attributes.color;
+  attr.addUpdateRange(rec[bi].vStart * 3, rec[bi].vCount * 3);
+  attr.needsUpdate = true;
+}
+
+function renderLegend() {
+  const el = $("legend");
+  el.replaceChildren();
+  const counts = (key, n) => { const c = new Array(n).fill(0); for (const b of B) c[b[key]]++; return c; };
+  const row = (color, label, count) => {
+    const r = document.createElement("div");
+    r.className = "row";
+    const sw = document.createElement("span");
+    sw.className = "sw";
+    sw.style.background = "#" + color.getHexString();
+    const t = document.createElement("span");
+    t.textContent = label;
+    const n = document.createElement("b");
+    n.textContent = count.toLocaleString();
+    r.append(sw, t, n);
+    el.append(r);
+  };
+  if (mode === "height") {
+    const ramp = document.createElement("div");
+    ramp.className = "ramp";
+    const max = HEIGHT_STOPS[HEIGHT_STOPS.length - 1][0];
+    ramp.style.background = `linear-gradient(90deg, ${HEIGHT_STOPS.map(([v, c]) => `#${c.getHexString()} ${(Math.sqrt(v / max) * 100).toFixed(1)}%`).join(", ")})`;
+    const labels = document.createElement("div");
+    labels.className = "ramp-labels";
+    for (const t of ["0 m", "12", "24", "50", "110+ m"]) { const s = document.createElement("span"); s.textContent = t; labels.append(s); }
+    el.append(ramp, labels);
+  } else if (mode === "type") {
+    const c = counts("c", D.categories.length);
+    D.categories.forEach((name, i) => c[i] && row(CATEGORY_COLORS[i], name, c[i]));
+  } else {
+    const c = counts("s", 3);
+    SOURCE.forEach((s, i) => row(s.color, s.label, c[i]));
+  }
+}
+
+/* ---------- Controls and camera moves ---------- */
+
+const controls = new MapControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.zoomToCursor = true;
+controls.minDistance = 40;
+controls.maxDistance = 7500;
+controls.maxPolarAngle = Math.PI / 2 - 0.06;
+controls.autoRotateSpeed = 0.5;
+
+const HOME = { x: (boxX0 + boxX1) / 2, z: -(boxY0 + boxY1) / 2, dist: 4500, polar: 0.95, azim: -0.32 };
+function placeCamera(x, z, dist, polar, azim) {
+  controls.target.set(x, 0, z);
+  camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar, azim));
+  controls.update();
+}
+placeCamera(HOME.x, HOME.z, HOME.dist, HOME.polar, HOME.azim);
+
+let flight = null;
+function flyTo(x, z, dist, polar = controls.getPolarAngle(), azim = controls.getAzimuthalAngle()) {
+  const toT = new THREE.Vector3(x, 0, z);
+  const toP = toT.clone().add(new THREE.Vector3().setFromSphericalCoords(dist, Math.max(0.001, polar), azim));
+  flight = { fromP: camera.position.clone(), fromT: controls.target.clone(), toP, toT, t0: performance.now(), dur: 1100 };
+}
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+function setSpin(on) {
+  controls.autoRotate = on;
+  $("btn-spin").setAttribute("aria-pressed", String(on));
+}
+controls.addEventListener("start", () => { flight = null; setSpin(false); });
+
+$("btn-reset").onclick = () => flyTo(HOME.x, HOME.z, HOME.dist, HOME.polar, HOME.azim);
+$("btn-top").onclick = () => flyTo(controls.target.x, controls.target.z, 4400, 0.001, 0);
+$("btn-spin").onclick = () => setSpin(!controls.autoRotate);
+$("compass").onclick = () => {
+  const d = camera.position.distanceTo(controls.target);
+  flyTo(controls.target.x, controls.target.z, d, controls.getPolarAngle(), 0);
+};
+
+$("exag").oninput = (e) => {
+  const v = Number(e.target.value);
+  mesh.scale.y = v;
+  if (roadRaised) roadRaised.scale.y = v;
+  $("exag-out").textContent = "×" + v;
+};
+
+for (const btn of document.querySelectorAll(".seg button")) {
+  btn.onclick = () => {
+    mode = btn.dataset.mode;
+    for (const other of document.querySelectorAll(".seg button")) other.setAttribute("aria-pressed", String(other === btn));
+    repaintAll();
+    renderLegend();
+  };
+}
+
+/* ---------- Picking, tooltip, details card ---------- */
+
+const raycaster = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+function pickAny(clientX, clientY) {
+  const rect = canvas.getBoundingClientRect();
+  ndc.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const hit = raycaster.intersectObjects(pickables.filter((o) => o.visible), false)[0];
+  if (!hit) return null;
+  if (hit.object === mesh) return { kind: "building", i: owner[hit.faceIndex] };
+  return { kind: "road", i: hit.object.userData.owner[hit.faceIndex] };
+}
+function pick(clientX, clientY) {
+  const hit = pickAny(clientX, clientY);
+  return hit && hit.kind === "building" ? hit.i : -1;
+}
+
+const pretty = (t) => t.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+function title(b) {
+  if (b.n) return b.n;
+  const t = D.types[b.t];
+  return t === "yes" ? "Unnamed building" : pretty(t);
+}
+function heightNote(b) {
+  if (b.s === 0) return "measured, from the OSM height tag";
+  if (b.s === 1) return `from ${b.l} floors in OSM`;
+  return "estimated from building type and size";
+}
+
+const tip = $("tip");
+let hoverQueued = null;
+canvas.addEventListener("pointermove", (e) => {
+  if (e.buttons) { tip.hidden = true; return; }
+  if (hoverQueued) { hoverQueued = e; return; }
+  hoverQueued = e;
+  requestAnimationFrame(() => {
+    const ev = hoverQueued;
+    hoverQueued = null;
+    const hit = pickAny(ev.clientX, ev.clientY);
+    canvas.style.cursor = hit && hit.kind === "building" ? "pointer" : "";
+    if (!hit) { tip.hidden = true; return; }
+    let label, meta;
+    if (hit.kind === "building") {
+      const b = B[hit.i];
+      label = title(b);
+      meta = `${b.h.toFixed(0)} m${b.s === 2 ? " est." : ""}`;
+    } else {
+      const r = ROADS[hit.i], st = ROAD_STYLE[r.k];
+      label = r.n || st.label;
+      meta = r.n ? st.label.toLowerCase() : "";
+    }
+    tip.replaceChildren(document.createTextNode(label + " "), Object.assign(document.createElement("span"), { textContent: meta }));
+    tip.style.left = ev.clientX + "px";
+    tip.style.top = ev.clientY + "px";
+    tip.hidden = false;
+  });
+});
+canvas.addEventListener("pointerleave", () => { tip.hidden = true; });
+
+function select(bi) {
+  const prev = selected;
+  selected = bi;
+  repaintOne(prev);
+  repaintOne(bi);
+  const card = $("card");
+  if (bi < 0) { card.hidden = true; return; }
+  const b = B[bi];
+  $("card-cat").textContent = D.categories[b.c];
+  $("card-name").textContent = title(b);
+  const rows = $("card-rows");
+  rows.replaceChildren();
+  const add = (label, value, note) => {
+    if (value === undefined || value === null || value === "") return;
+    const dt = document.createElement("dt");
+    dt.textContent = label;
+    const dd = document.createElement("dd");
+    dd.textContent = value;
+    if (note) { const s = document.createElement("small"); s.textContent = note; dd.append(s); }
+    rows.append(dt, dd);
+  };
+  add("Height", `${b.h.toFixed(1)} m`, heightNote(b));
+  add("Floors", b.l ?? `about ${Math.max(1, Math.round(b.h / FLOOR))}`);
+  add("Footprint", `${b.f.toLocaleString()} m²`);
+  add("OSM type", `building=${D.types[b.t]}`);
+  add("Address", b.a);
+  add("Amenity", b.am && pretty(b.am));
+  $("card-link").href = `https://www.openstreetmap.org/${b.i}`;
+  card.hidden = false;
+}
+
+let down = null;
+canvas.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY }; });
+canvas.addEventListener("pointerup", (e) => {
+  if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5 || e.button !== 0) return;
+  select(pick(e.clientX, e.clientY));
+});
+canvas.addEventListener("dblclick", (e) => {
+  const bi = pick(e.clientX, e.clientY);
+  if (bi < 0) return;
+  select(bi);
+  focusOn(bi);
+});
+$("card-close").onclick = () => select(-1);
+addEventListener("keydown", (e) => { if (e.key === "Escape") select(-1); });
+
+function focusOn(bi) {
+  const r = rec[bi], b = B[bi];
+  const dist = Math.min(2200, Math.max(480, r.r * 8 + b.h * mesh.scale.y * 5));
+  // Look down fairly steeply so taller neighbours do not hide the building.
+  flyTo(r.x, r.z, dist, Math.min(controls.getPolarAngle(), 0.75));
+}
+
+/* ---------- Search: named buildings and roads ---------- */
+
+const entries = [];
+B.forEach((b, i) => { if (b.n) entries.push({ kind: "building", i, name: b.n, meta: `${b.h.toFixed(0)} m` }); });
+const longestByName = new Map();
+ROADS.forEach((r, i) => {
+  if (!r.n || r.k === "service") return;
+  const cur = longestByName.get(r.n);
+  if (!cur || roadLength[i] > roadLength[cur]) longestByName.set(r.n, i);
+});
+for (const [name, i] of longestByName) entries.push({ kind: "road", i, name, meta: { rail: "railway", metro: "metro" }[ROADS[i].k] || "road" });
+for (const e of entries) e.key = e.name.toLowerCase();
+
+function go(e) {
+  if (e.kind === "building") { select(e.i); focusOn(e.i); return; }
+  select(-1);
+  const m = roadMid[e.i];
+  flyTo(m.x, m.z, 1100, Math.min(controls.getPolarAngle(), 0.85));
+}
+
+const search = $("search"), results = $("results");
+function runSearch() {
+  const q = search.value.trim().toLowerCase();
+  results.replaceChildren();
+  if (!q) return [];
+  const hits = entries.filter((x) => x.key.includes(q))
+    .sort((a, b) => a.key.indexOf(q) - b.key.indexOf(q) || (a.kind === b.kind ? 0 : a.kind === "building" ? -1 : 1))
+    .slice(0, 8);
+  if (!hits.length) {
+    const li = document.createElement("li");
+    li.className = "none";
+    li.textContent = "Nothing by that name. Only some buildings and roads have names in OSM.";
+    results.append(li);
+  }
+  for (const h of hits) {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const name = document.createElement("span");
+    name.textContent = h.name;
+    const meta = document.createElement("span");
+    meta.className = "meta";
+    meta.textContent = h.meta;
+    btn.append(name, meta);
+    btn.onclick = () => go(h);
+    li.append(btn);
+    results.append(li);
+  }
+  return hits;
+}
+search.addEventListener("input", runSearch);
+search.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { const first = runSearch()[0]; if (first) go(first); }
+  if (e.key === "Escape") { search.value = ""; runSearch(); }
+});
+
+/* ---------- Roads toggle and legend ---------- */
+
+if (!ROADS.length) $("roads-section").hidden = true;
+$("roads-on").onchange = (e) => { for (const m of roadMeshes) m.visible = e.target.checked; };
+for (const k of ["major", "medium", "minor", "rail", "metro"]) {
+  const r = document.createElement("div");
+  r.className = "row";
+  const sw = document.createElement("span");
+  sw.className = "sw";
+  sw.style.background = ROAD_STYLE[k].color;
+  const t = document.createElement("span");
+  t.textContent = ROAD_STYLE[k].label;
+  r.append(sw, t);
+  $("road-legend").append(r);
+}
+
+/* ---------- Stats, HUD, loop ---------- */
+
+const tallest = B.reduce((m, b) => (b.h > m.h ? b : m), B[0]);
+$("stat-count").textContent = B.length.toLocaleString();
+$("stat-real").textContent = (D.meta.counts.measured + D.meta.counts.levels).toLocaleString();
+$("stat-tall").textContent = `${Math.round(tallest.h)} m`;
+
+const NICE = [10, 20, 50, 100, 200, 500, 1000, 2000];
+function updateHud() {
+  $("compass-needle").style.transform = `rotate(${controls.getAzimuthalAngle()}rad)`;
+  const d = camera.position.distanceTo(controls.target);
+  const mPerPx = (2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / innerHeight;
+  const len = NICE.find((n) => n / mPerPx >= 70) ?? NICE[NICE.length - 1];
+  $("scale-bar").style.width = `${Math.round(len / mPerPx)}px`;
+  $("scale-label").textContent = len >= 1000 ? `${len / 1000} km` : `${len} m`;
+}
+
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+const LIMIT = 2200;
+function loop(now) {
+  if (flight) {
+    const k = ease(Math.min(1, (now - flight.t0) / flight.dur));
+    camera.position.lerpVectors(flight.fromP, flight.toP, k);
+    controls.target.lerpVectors(flight.fromT, flight.toT, k);
+    if (k >= 1) flight = null;
+  }
+  const t = controls.target;
+  const cx = THREE.MathUtils.clamp(t.x, -LIMIT, LIMIT), cz = THREE.MathUtils.clamp(t.z, -LIMIT, LIMIT);
+  if (cx !== t.x || cz !== t.z) { camera.position.x += cx - t.x; camera.position.z += cz - t.z; t.set(cx, 0, cz); }
+  controls.update();
+  updateHud();
+  renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+
+repaintAll();
+renderLegend();
+requestAnimationFrame(loop);
+window.__ready = true;
+$("loading").hidden = true;
+window.__scene = { scene, camera, controls, mesh, B, rec, select, focusOn };
+</script>
+</body>
+</html>

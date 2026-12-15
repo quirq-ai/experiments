@@ -8,8 +8,10 @@ writes one GeoJSON FeatureCollection into the <script id="osm-data"> block of in
 
 - buildings: every outline, untouched, with the tags the page uses for height
   (building, height, building:levels, name). A building with neither a height nor a floor count
-  also gets est_levels: floors worked out from data/heights.json, the satellite measure of how
-  tall buildings are on average in each 100 m square, with bigger footprints taller than small.
+  also gets sat_height: its own height in metres from data/google-heights.json (Google Open
+  Buildings 2.5D, see tools/google_heights.py). One Google has no height for gets est_levels:
+  floors worked out from data/heights.json, the satellite measure of how tall buildings are on
+  average in each 100 m square, with bigger footprints taller than small.
 - roads and railways, parks and other green areas, water areas and waterways,
   each clipped to the box so nothing spills past the edge of the model.
 - trees: one [lon, lat, height, crown radius] per tree, from data/trees.json.
@@ -32,7 +34,8 @@ PAGE = os.path.join(ROOT, "index.html")
 BBOX = (21.1605, 72.7907, 21.1896, 72.8217)
 
 KEEP = ("building", "height", "building:levels", "name", "traced_by", "highway", "railway",
-        "leisure", "landuse", "natural", "waterway", "water", "wetland")
+        "leisure", "landuse", "natural", "waterway", "water", "wetland",
+        "bridge", "layer", "lanes", "oneway")  # the last four: flyovers and traffic
 GREEN = {
     "leisure": {"park", "garden", "playground", "pitch", "recreation_ground", "nature_reserve",
                 "golf_course", "common", "sports_centre", "stadium"},
@@ -43,7 +46,7 @@ GREEN = {
 WATER_AREA = {"natural": {"water", "bay"}, "landuse": {"reservoir", "basin"}, "waterway": {"riverbank", "dock"}}
 
 # Files in data/ that are not map layers: each has its own reader below.
-SPECIAL = {"heights.json", "trees.json", "places-overture.json", "pois.osm.json"}
+SPECIAL = {"heights.json", "google-heights.json", "trees.json", "places-overture.json", "pois.osm.json"}
 
 
 def map_files():
@@ -278,6 +281,41 @@ class HeightGrid:
 SIZE_CAP = ((20, 1), (40, 2), (80, 4), (150, 7), (300, 12))
 
 
+def footprint(polys):
+    """Area in square metres."""
+    south, west, north, east = BBOX
+    m_lon = 111320 * math.cos(math.radians((south + north) / 2))
+    area = 0.0
+    for poly in polys:
+        for k, ring in enumerate(poly):
+            pts = [((x - west) * m_lon, (y - south) * M_LAT) for x, y in ring]
+            a = sum(pts[i - 1][0] * pts[i][1] - pts[i][0] * pts[i - 1][1] for i in range(len(pts))) / 2
+            area += abs(a) if k == 0 else -abs(a)
+    return area
+
+
+def google_heights(buildings, heights):
+    """Give each building with no height or floor count of its own a sat_height tag in metres.
+
+    The height is the one tools/google_heights.py read for this very outline from Google Open
+    Buildings 2.5D Temporal (2023). It is at least one floor, and a small footprint keeps the
+    floor limit in SIZE_CAP, since Google's heights blur into the next building over a few metres.
+    """
+    done = 0
+    for props, polys in buildings:
+        h = heights.get(props["@id"])
+        if h is None or has_height(props):
+            continue
+        area = footprint(polys)
+        for limit, cap in SIZE_CAP:
+            if area < limit:
+                h = min(h, cap * FLOOR + 1.5)
+                break
+        props["sat_height"] = f"{max(h, FLOOR):.1f}"
+        done += 1
+    return done
+
+
 def calibration(info, grid):
     """How the grid compares with mapped floor counts, as one factor.
 
@@ -316,12 +354,7 @@ def estimate_heights(buildings, grid):
     m_lon = 111320 * math.cos(math.radians((south + north) / 2))
     info = []
     for props, polys in buildings:
-        area = 0.0
-        for poly in polys:
-            for k, ring in enumerate(poly):
-                pts = [((x - west) * m_lon, (y - south) * M_LAT) for x, y in ring]
-                a = sum(pts[i - 1][0] * pts[i][1] - pts[i][0] * pts[i - 1][1] for i in range(len(pts))) / 2
-                area += abs(a) if k == 0 else -abs(a)
+        area = footprint(polys)
         outer = polys[0][0]
         cx = sum(p[0] for p in outer) / len(outer)
         cy = sum(p[1] for p in outer) / len(outer)
@@ -335,7 +368,7 @@ def estimate_heights(buildings, grid):
     areas = {}
     for b in info:
         areas.setdefault(b["cell"], []).append(b["area"])
-    todo = [b for b in info if not has_height(b["props"])]
+    todo = [b for b in info if not has_height(b["props"]) and "sat_height" not in b["props"]]
     for b in todo:
         near = sorted(a for c in around(b["cell"]) for a in areas.get(c, ()))
         ref = near[len(near) // 2]
@@ -361,7 +394,7 @@ def estimate_heights(buildings, grid):
                 break
         b["props"]["est_levels"] = str(floors)
         done += 1
-    print(f"heights: {done} from the satellite grid, scaled by {factor:.2f} to match mapped floors "
+    print(f"heights: {done} from the GHSL grid, scaled by {factor:.2f} to match mapped floors "
           f"in {n_cells} fully mapped 100 m squares")
     return done
 
@@ -404,6 +437,9 @@ OSM_KEY_GROUP = {"shop": "shop", "office": "service", "craft": "service", "healt
                  "club": "fun", "sport": "fun"}
 LEISURE_FUN = {"park", "garden", "sports_centre", "stadium", "pitch", "fitness_centre", "playground",
                "swimming_pool", "water_park"}
+# Named land-use areas that people go to by name (a complex, a ground), pinned at their centre.
+LANDUSE_SPOT = {"commercial": ("landmark", "Commercial area"), "retail": ("shop", "Shopping area"),
+                "recreation_ground": ("fun", "Recreation ground")}
 
 
 def label_of(value):
@@ -434,8 +470,15 @@ def osm_place(e):
         group, label = ("homes", "Apartments") if residential else ("landmark", "Building")
     if not group and t.get("amenity"):
         group, label = "service", label_of(t["amenity"])
+    # Surat's housing societies are often mapped as a named neighbourhood point or a named
+    # residential area (Green Avenue Apartments, Nandavan Society): they are homes, not districts.
+    if not group and (t.get("landuse") == "residential" or
+                      (t.get("place") in ("neighbourhood", "quarter", "isolated_dwelling") and HOMES.search(t["name"]))):
+        group, label = "homes", "Apartments" if t.get("residential") == "apartments" else "Housing society"
+    if not group and t.get("landuse") in LANDUSE_SPOT:
+        group, label = LANDUSE_SPOT[t["landuse"]]
     if not group:
-        return None  # neighbourhood and land-use names: areas, not spots
+        return None  # district and locality names: areas, not spots
     return {"lon": lon, "lat": lat, "name": t["name"].strip(), "group": group, "label": label,
             "src": "OpenStreetMap", "addr": "", "conf": 1.0}
 
@@ -548,6 +591,7 @@ def main():
             counts[kind] += 1
             features.append({"type": "Feature", "properties": props, "geometry": g})
 
+    measured = google_heights(buildings, (load("google-heights.json") or {}).get("heights", {}))
     grid = load("heights.json")
     estimated = estimate_heights(buildings, HeightGrid(grid)) if grid else 0
     trees = read_trees()
@@ -572,7 +616,7 @@ def main():
     page = block.sub(lambda m: m.group(1) + text + m.group(3), page, count=1)
     with open(PAGE, "w", encoding="utf-8") as fh:
         fh.write(page)
-    print(f"{counts['building']} buildings ({estimated} with satellite heights), {counts['line']} "
+    print(f"{counts['building']} buildings ({measured} with Google's heights, {estimated} from the GHSL grid), {counts['line']} "
           f"roads/railways/waterways, {counts['area']} green and water areas, {len(trees)} trees, "
           f"{len(places)} places -> index.html ({len(page) / 1e6:.1f} MB)")
 

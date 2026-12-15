@@ -5,10 +5,11 @@ A 3D model of a 2 by 2 mile box centred on Ghod Dod Road, Surat, in one HTML fil
 It started as `borivali-daylight` moved to Surat, and has since been made closer to the real place:
 
 - **Play** builds the city: roads first, then buildings, roof tanks and trees in a wave from the centre.
-- **Night** fades to dusk, then lights windows, street lights, red tower lights and 5 screens.
+- **Traffic** fills the roads: 4,574 two-wheelers, autos, cars, buses and trucks, keeping left, over and under the flyovers.
+- **Night** fades to dusk, then lights windows, street lights, headlights and tail lights, red tower lights and 5 screens.
 - **Tour** flies a 20-second path that comes down onto Ghod Dod Road.
 - **Record** saves the tour as a video.
-- **Search** finds any of 4,442 named places. The chips under it show or hide each kind.
+- **Search** finds any of 4,449 named places. The chips under it show or hide each kind.
 - **Click** a pin for the place's details, or a building for its height, where that height comes from, and the places inside it.
 
 ## Open it
@@ -24,7 +25,8 @@ Then open http://localhost:8502/. Opening the file directly also works, but Reco
 Real, from data:
 
 - **Outlines:** every building outline in place and shape.
-- **Heights:** each building's height, though most come from a satellite average for the block rather than the building itself (see Heights).
+- **Heights:** each building's height. Most are measured for that building from satellite images, the rest are a block average (see Heights).
+- **Flyovers:** which roads are bridges, where they run, which level they are on, and how many lanes they have.
 - **Trees:** where each tree stands and how tall it is.
 - **Places:** where each place is.
 - **Roads:** their routes.
@@ -35,6 +37,8 @@ Drawn by the page to look like Surat, not measured:
 - **Shopfronts:** shutters and sign boards on the ground floor of any building with a shop, bank, clinic or restaurant inside.
 - **Rooftops:** parapets, black water tanks and stair rooms.
 - **Street details:** lane paint and footpaths.
+- **Flyover shape:** a 6.5 m deck (12.5 m for the second level), ramps at a 5% grade, barriers, and piers every 30 m.
+- **Traffic:** how many vehicles there are and where they go (see Traffic).
 - **Colours:** wall colours vary building to building.
 
 ## The data
@@ -53,15 +57,17 @@ Some blocks are still empty. The satellite height grid shows buildings in 60 of 
 
 **Trees: 12,514.** From Meta and WRI's canopy height map (1.2 m squares, satellite images from 2018 to 2020). Each canopy top at least 4 m tall, and not on a building, becomes one tree at its measured height. 12 more that overhang the tour's street section are left out, so the camera never flies through leaves.
 
-**Places: 4,442.**
+**Places: 4,449.**
 
-- **OpenStreetMap: 215.**
+- **OpenStreetMap: 222,** including housing societies mapped only as a named neighbourhood point (Green Avenue Apartments, Nandavan Society, Miranagar Society) and named areas such as Ascon City Complex and Athwa Party Plot.
 - **Overture: the rest,** gathered from Meta, Microsoft, Foursquare and others.
 - **Dropped:**
   - places Overture rates below 0.3 confidence: many are closed or duplicates, and some are people's names;
   - places with no category;
-  - road and junction names.
+  - road and junction names;
+  - district and locality names.
 - **Apartment blocks:** Overture files many as "historic sites". Here they become apartments, and a building takes its name from the apartment block inside it.
+- **Pins on buildings:** a mapped spot is often a few metres off its outline, so a pin that misses every building goes to the nearest one within 6 m and stands on its roof. 3,144 pins sit on a building.
 - **Duplicates:** a place with the same name within 80 m of one already kept is counted once.
 
 | File | What it holds |
@@ -71,6 +77,7 @@ Some blocks are still empty. The satellite height grid shows buildings in 60 of 
 | `data/google-buildings.geojson` | Google Open Buildings outlines that neither has |
 | `data/roads-railways.osm.json` | roads and railways (Overpass API) |
 | `data/parks-water.osm.json` | parks, green areas, the Tapi river, canals (Overpass API) |
+| `data/google-heights.json` | each outline's own height in metres (Google Open Buildings 2.5D) |
 | `data/heights.json` | average building height across the box, a point every 25 m (GHSL) |
 | `data/trees.json` | one entry per tree: place, height, crown radius |
 | `data/pois.osm.json` | named places in OpenStreetMap (Overpass API) |
@@ -82,14 +89,39 @@ In order:
 
 1. The building's `height` tag: 3 buildings.
 2. Its floor count times 3 m: 1,396 buildings.
-3. Floors worked out from satellite data: 10,487 buildings.
-4. A guess from its type: 20 buildings, where the satellite grid saw almost nothing built in 2018.
+3. Its own height from Google Open Buildings 2.5D: 8,834 buildings.
+4. Floors worked out from a block average (GHSL): 1,658 buildings.
+5. A guess from its type: 15 buildings, where neither source saw anything built.
 
-The satellite data is the EU's Global Human Settlement Layer (GHSL): the average height of the buildings in each 100 m square, for 2018. It was checked against the 59 squares where OpenStreetMap gives floor counts for at least 80% of the footprint area. There the grid reads high, about 1.4 times the mapped heights, mostly on low-rise blocks. So `tools/build.py` scales it by 0.71, recomputed each build.
+**Google Open Buildings 2.5D Temporal** gives a building height for every 0.5 m square, worked out from Sentinel-2 satellite images, here for 30 June 2023. `tools/google_heights.py` reads it at 1 m for the box, straight from Google's public files, and lays each outline over it. A building's height is the 80th percentile of the heights inside its outline, counting only squares Google is at least 50% sure hold a building. An outline needs 4 m² of such squares to get one: 10,173 of 11,906 do.
 
-Within a block, a building with a bigger footprint than its neighbours gets more floors and a smaller one fewer, so the block still averages out. Very small footprints are capped: under 20 m² 1 floor, under 40 m² 2, under 80 m² 4, under 150 m² 7, under 300 m² 12.
+Checked against the 1,336 of those that OpenStreetMap gives a floor count, Google's heights correlate at 0.78 with floors times 3 m, the median gap is 2.5 m, and Google reads about 6% higher, about right for parapets and roof tanks. Its pixels blur over a few metres, so very small footprints keep a floor limit: under 20 m² 1 floor, under 40 m² 2, under 80 m² 4, under 150 m² 7, under 300 m² 12.
 
-So a block's overall height is close to real, but a single building can be off by a few floors. The fit is loose: across those 59 squares the grid and the mapped heights correlate at only 0.37. Click a building to see where its height comes from.
+**The block average** is the EU's Global Human Settlement Layer (GHSL): the average height of the buildings in each 100 m square, for 2018. It reads high here, about 1.4 times the mapped heights on low-rise blocks, so `tools/build.py` scales it by 0.71, recomputed each build. Within a block, a building with a bigger footprint than its neighbours gets more floors and a smaller one fewer. The fit is loose (0.37), so it is only for buildings Google has no height for.
+
+Click a building to see where its height comes from.
+
+## Flyovers
+
+OpenStreetMap maps 27 flyover carriageways in the box, including Parel Point and Majura Gate flyovers, as roads tagged bridge with a level (layer). The page raises each one:
+
+- The deck is 6.5 m up, or 12.5 m on the second level, with ramps down to the street at a 5% grade where a flyover meets a road at ground level. Where a slip road joins a flyover partway, it meets the deck at the height the deck has there.
+- Width comes from the lane count where mapped (3.5 m a lane, plus the barriers). Where it isn't, a one-way main road gets 2 lanes, a one-way slip road 1, and a two-way flyover 4.
+- Each has a concrete deck, lane lines, barriers on both sides (left open where two decks merge), an underside, and piers every 30 m. Ramp ends are filled in, as earth ramps are.
+- Street lights on a flyover stand at deck height, and the decks cast shadows on the road below.
+
+## Traffic
+
+Vehicles drive on every road with a car on it, keeping left as in India:
+
+- **How many:** one every 13 m of road on main roads and on secondary roads such as Ghod Dod Road, one every 35 m on other through roads, one every 250 m on residential lanes, and very few on the BRTS bus lanes, which only buses use.
+- **The mix:** about half two-wheelers, then cars and autos, with some buses and trucks on main roads only.
+- **Lanes:** two-way roads get 1 to 2 lanes each way, one-way roads 1 to 3, flyovers their mapped lanes. Two-wheelers favour the left lane.
+- **Driving:** each vehicle keeps a 2.5 m gap to the one ahead, waits at the end of its road until the next one has room, and turns at random at junctions, bigger roads more often. One that leaves the map comes back in at another road crossing the edge.
+- **Speeds:** about 45 km/h on main roads, 36 on other through roads, 22 on lanes, a little slower for autos, buses and trucks.
+- **Night:** a warm headlight in front and a red tail light behind each vehicle.
+
+There are no traffic signals or turning lanes, and nothing yields at junctions.
 
 ## Night, Tour and Record
 
@@ -121,6 +153,7 @@ The tools need Python packages: `pip install duckdb shapely rasterio numpy`.
    ```bash
    python -I tools/google_buildings.py
    python -I tools/heights.py /tmp/ghsl
+   python -I tools/google_heights.py
    python -I tools/trees.py
    python -I tools/places.py 2026-11-18.0
    ```
@@ -131,4 +164,4 @@ The tools need Python packages: `pip install duckdb shapely rasterio numpy`.
    python3 -I tools/build.py
    ```
 
-Map data © OpenStreetMap contributors (ODbL). Buildings and places from Overture Maps Foundation, including Microsoft ML Building Footprints (ODbL) and Google Open Buildings (CC BY 4.0 / ODbL). Extra outlines from Google Open Buildings v3 (CC BY 4.0 / ODbL). Building heights from GHS-BUILT-H R2023A, European Commission (CC BY 4.0). Trees from High Resolution Canopy Height Maps by Meta and World Resources Institute (CC BY 4.0).
+Map data © OpenStreetMap contributors (ODbL). Buildings and places from Overture Maps Foundation, including Microsoft ML Building Footprints (ODbL) and Google Open Buildings (CC BY 4.0 / ODbL). Extra outlines from Google Open Buildings v3 (CC BY 4.0 / ODbL). Building heights from Google Open Buildings 2.5D Temporal v1 (CC BY 4.0 / ODbL) and GHS-BUILT-H R2023A, European Commission (CC BY 4.0). Trees from High Resolution Canopy Height Maps by Meta and World Resources Institute (CC BY 4.0).

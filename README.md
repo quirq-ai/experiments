@@ -53,10 +53,11 @@ Descriptions and stack labels live in [`experiments.json`](experiments.json): ed
 ## Index
 
 <!-- index:start -->
-30 experiments, most recently changed first.
+31 experiments, most recently changed first.
 
 | Experiment | What it is | Stack | Source | Updated |
 | --- | --- | --- | --- | --- |
+| [surat-ghod-dod](https://github.com/quirq-ai/experiments/tree/surat-ghod-dod) | A 3D model of a 2 by 2 mile box centred on Ghod Dod Road, Surat, in one HTML file. | HTML |  | 2026-12-15 |
 | [borivali-3d](https://github.com/quirq-ai/experiments/tree/borivali-3d) | Borivali, Mumbai in 3D: every OpenStreetMap building, road and railway in a 2 by 2.2 mile box, raised to its height in the browser with three.js. | HTML |  | 2026-12-14 |
 | [quantum-lab](https://github.com/quirq-ai/experiments/tree/quantum-lab) | Quantum Lab is seven hands-on quantum mechanics experiments, with the Schrödinger equation solved live in the browser. | HTML |  | 2026-11-10 |
 | [research-posts](https://github.com/quirq-ai/experiments/tree/research-posts) | Your agent activity, in one place. | Next.js |  | 2026-10-30 |

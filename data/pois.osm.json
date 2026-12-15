@@ -1,0 +1,3532 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-15T02:37:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1236209052,
+  "lat": 21.1860732,
+  "lon": 72.8123965,
+  "tags": {
+    "amenity": "school",
+    "name": "Tapidas & Tulsidas Varajdas School"
+  }
+},
+{
+  "type": "node",
+  "id": 1236221248,
+  "lat": 21.1857981,
+  "lon": 72.8140219,
+  "tags": {
+    "amenity": "theatre",
+    "name": "Gandhi Smruti Hall"
+  }
+},
+{
+  "type": "node",
+  "id": 2805132405,
+  "lat": 21.1788591,
+  "lon": 72.8108678,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395001",
+    "addr:street": "RK Desai Marg",
+    "amenity": "cafe",
+    "cuisine": "Cold_Chocolate_Milk",
+    "internet_access": "no",
+    "name": "Gokulam Dairy",
+    "opening_hours": "10:00-20:00",
+    "smoking": "outside"
+  }
+},
+{
+  "type": "node",
+  "id": 2805152540,
+  "lat": 21.1783608,
+  "lon": 72.8144049,
+  "tags": {
+    "leisure": "park",
+    "name": "Children's Traffic Park"
+  }
+},
+{
+  "type": "node",
+  "id": 2805154068,
+  "lat": 21.1759376,
+  "lon": 72.8099601,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395001",
+    "amenity": "cafe",
+    "branch": "Athwalines Branch",
+    "brand": "Cafe Coffee Day",
+    "brand:wikidata": "Q5017235",
+    "cuisine": "coffee_shop",
+    "internet_access": "no",
+    "name": "Cafe Coffee Day",
+    "opening_hours": "10:00-24:00",
+    "smoking": "outside",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3655423896,
+  "lat": 21.1786781,
+  "lon": 72.8111114,
+  "tags": {
+    "healthcare": "yes",
+    "name": "Aastha Heap Knee and Shoulder clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 3655463848,
+  "lat": 21.1841759,
+  "lon": 72.8139384,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "At. Shree Mahavir Health Campus, Opposite Jeevan Bharti School",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Smt. R. B. Shah Mahavir Super Speciality Hospital / Shri Bachubhai Dahyabhai Mehta Mahavir Heart Institute",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 4414655902,
+  "lat": 21.1888981,
+  "lon": 72.8133361,
+  "tags": {
+    "addr:housenumber": "308",
+    "addr:postcode": "395001",
+    "addr:street": "Bank lane, Nanpura Cross road",
+    "email": "info@fasttreck.in",
+    "internet_access": "wlan",
+    "name": "FastTreck Networks Pvt Ltd",
+    "opening_hours": "Mo-Sa 10:00-18:00",
+    "shop": "computer",
+    "website": "https://www.fasttreck.in/"
+  }
+},
+{
+  "type": "node",
+  "id": 4636794609,
+  "lat": 21.1850907,
+  "lon": 72.8064001,
+  "tags": {
+    "leisure": "park",
+    "name": "chowpati"
+  }
+},
+{
+  "type": "node",
+  "id": 4723511615,
+  "lat": 21.1853907,
+  "lon": 72.8067117,
+  "tags": {
+    "name": "Surat City's First Firetruck from the 19th century",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 5283986885,
+  "lat": 21.1769770,
+  "lon": 72.8073848,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395001",
+    "amenity": "place_of_worship",
+    "denomination": "hindu",
+    "description": "Hindu  Temple",
+    "name": "Krishna Mandir",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 5429221629,
+  "lat": 21.1740131,
+  "lon": 72.7933338,
+  "tags": {
+    "amenity": "bank",
+    "atm": "yes",
+    "brand": "HDFC Bank",
+    "brand:wikidata": "Q631047",
+    "name": "HDFC Bank",
+    "short_name": "HDFC"
+  }
+},
+{
+  "type": "node",
+  "id": 5429221630,
+  "lat": 21.1734538,
+  "lon": 72.7924891,
+  "tags": {
+    "amenity": "bank",
+    "brand": "State Bank of India",
+    "brand:wikidata": "Q1340361",
+    "level": "1",
+    "name": "State Bank of India",
+    "opening_hours": "Mo-Fr 10:00-16:00",
+    "short_name": "SBI"
+  }
+},
+{
+  "type": "node",
+  "id": 5429221631,
+  "lat": 21.1740991,
+  "lon": 72.7922102,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395007",
+    "amenity": "place_of_worship",
+    "name": "Temple",
+    "religion": "jain"
+  }
+},
+{
+  "type": "node",
+  "id": 5429221632,
+  "lat": 21.1737312,
+  "lon": 72.7944337,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395007",
+    "addr:street": "Ghod Dhod Road",
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:pa": "ਮੈਕਡੋਨਲਡ’ਜ਼",
+    "brand:ur": "مکڈونلڈز",
+    "brand:wikidata": "Q38076",
+    "brand:wikipedia": "en:McDonald's",
+    "brand:wikipedia:pa": "ਮੈਕਡੋਨਲਡ’ਜ਼",
+    "brand:wikipedia:ur": "مکڈونلڈز",
+    "cuisine": "burger",
+    "drive_through": "no",
+    "ele": "0",
+    "name": "McDonald's",
+    "name:pa": "ਮੈਕਡੋਨਲਡ’ਜ਼",
+    "name:ur": "مکڈونلڈز",
+    "opening_hours": "Mo-Su 09:00-23:00",
+    "outdoor_seating": "no",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5429221666,
+  "lat": 21.1686051,
+  "lon": 72.7949482,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:housenumber": "1-10, 2nd Floor",
+    "addr:postcode": "395007",
+    "addr:street": "Ascon City, City Light Road",
+    "description": "Landscape and Urban Designer, Work on projects for Affordable housing and poverty alleviation. ",
+    "ele": "2",
+    "name": "AAPIL Planning Consultancy",
+    "office": "architect",
+    "opening_hours": "Mo-Sa 09:00-18:00"
+  }
+},
+{
+  "type": "node",
+  "id": 6121580385,
+  "lat": 21.1777584,
+  "lon": 72.8086528,
+  "tags": {
+    "addr:housenumber": "2",
+    "addr:postcode": "395007",
+    "addr:street": "Panchvati Appt -",
+    "name": "Jagz",
+    "name:en": "JAGZ",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 6391518940,
+  "lat": 21.1733701,
+  "lon": 72.7935489,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Rekhaben's namkeen"
+  }
+},
+{
+  "type": "node",
+  "id": 6968717498,
+  "lat": 21.1851558,
+  "lon": 72.8122222,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "2nd Floor , Ornate House ,Athwa Gate , Ring Road",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Tender Touch Childrens Hospital and Neonatal Unit",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6968861292,
+  "lat": 21.1658104,
+  "lon": 72.7956163,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:district": "Surat",
+    "addr:full": "Prasham Building, City Light Road",
+    "addr:housenumber": "2nd Floor, Prasham Apartment, Opposite Lavanya Market",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "addr:street": "City Light Road",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare:speciality": "general;otolaryngology",
+    "name": "Healing Hands Hospital",
+    "opening_hours": "24/7",
+    "phone": "+91-97127-17557",
+    "source": "OpenGovernmentData",
+    "website": "https://sudeepenthospital.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6969601207,
+  "lat": 21.1774952,
+  "lon": 72.7962993,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "5&6Th Floor, Platinum Plaza, Near Pooja Abhishek, Parle Point",
+    "addr:postcode": "395009",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Dr. Sachdev Eye Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6970074032,
+  "lat": 21.1851177,
+  "lon": 72.8209810,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Beside Kshetrapal Mandir, Rajeshree Hall Road, Majura Gate",
+    "addr:postcode": "395002",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Asutosh Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6970536532,
+  "lat": 21.1810242,
+  "lon": 72.8187789,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Swaminarayan Complex, OppositeMajuragate Ring Road",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Shreyash Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6970635475,
+  "lat": 21.1851508,
+  "lon": 72.8207731,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "B/141.1st Floor, Shankheshwar Complex, Opposite Raymonds Show Room, Kailasnagar",
+    "addr:postcode": "395003",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Happy and Healthy Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6970647035,
+  "lat": 21.1837990,
+  "lon": 72.8193831,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Beside Kailasnagar Jain Derasar,Majuragate -Shankhuar Road",
+    "addr:postcode": "395002",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Sharda Hospital And Research Centre",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6970670688,
+  "lat": 21.1853503,
+  "lon": 72.8199981,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Shankeshwar Complex, Majuragate",
+    "addr:postcode": "395002",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Girish Group Of Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6974252918,
+  "lat": 21.1895986,
+  "lon": 72.7981500,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Baps Pramukh Swami Hospital, Shri Pramukh Swami Maharaj Marg",
+    "addr:postcode": "395009",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Baps Pramukh Swami Hospital, Surat",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6974384224,
+  "lat": 21.1878080,
+  "lon": 72.8131147,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "1/568-B, Por Mohallo. Opp State Bank Of India Timaliyawad, Nanpura",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Anand Hospital - Surat",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6974943940,
+  "lat": 21.1678183,
+  "lon": 72.8141548,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "30, Vardhaman Complex, Opposite Uma Bhavan, Bavan",
+    "addr:postcode": "395003",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Pals Hospital",
+    "source": "OpenGovernmentData",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 6975579244,
+  "lat": 21.1890910,
+  "lon": 72.8109308,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "3Road Floor, Jalnidhi, Oppl Bahumali Building, Nanpura",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Me And Mummy Hospital and Ivf and Endoscopy Centre",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6975837285,
+  "lat": 21.1842123,
+  "lon": 72.8197458,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "22-23, Swagat Complex, Next To Mehta Park, Opp Sneh Milan Garden, Majura Gate",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Bhavin Eye Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6976000082,
+  "lat": 21.1824748,
+  "lon": 72.8189204,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "501/A, Kashi Plaza, Majura Gatem",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "Retina Clinic",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6976021354,
+  "lat": 21.1677432,
+  "lon": 72.8167210,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "47, Sweety Society, Nr, Uma Bhavan, Bhatar Road",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Aayush Medi Care Hospital and Cardiac Center",
+    "source": "OpenGovernmentData",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 6976023014,
+  "lat": 21.1737523,
+  "lon": 72.8175686,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Krishna Complex, Bhattar Road",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "Park Nursing Home and Diagnostic Clinic (P) Ltd",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6976079673,
+  "lat": 21.1662806,
+  "lon": 72.8133776,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Raj Complex , Bhatar Road",
+    "addr:postcode": "395003",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Amruta Hospital, Surat",
+    "source": "OpenGovernmentData",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 6976102823,
+  "lat": 21.1895538,
+  "lon": 72.8122390,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "B/S Ramji Mandir , Opposite Navdi Ovara Nanpura",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Pravar Superspeciality Centre",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6976102879,
+  "lat": 21.1740833,
+  "lon": 72.8184466,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Yogi Krupa Society, Near Elbee Cinema, Shree Gurunanak Devji Marg (Bhatar Road)",
+    "addr:postcode": "395003",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Shree Guru Nanak Dharmarth Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6977469924,
+  "lat": 21.1847577,
+  "lon": 72.8129836,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Bhavik Complex Opp Turening Point Ghod Dod Road",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "Eye Laser Center",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6977612383,
+  "lat": 21.1612611,
+  "lon": 72.8108919,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Opp:Sub Jai, Icici Ring Road",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Mehta Hospital, Surat",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6977803471,
+  "lat": 21.1854321,
+  "lon": 72.8215456,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "6-10-11, 3Road Floor, Jash Point, Kshertrapal Mandir, Kailash Nagar, Sagrampura",
+    "addr:postcode": "395003",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Genesis Hospital and Maternity Home",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6978416545,
+  "lat": 21.1822272,
+  "lon": 72.8189385,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "309-10. Kashi Plaza,Near Children Hospital,Majuragate",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Sunflower Fertility Endoscopy Centre",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6979502302,
+  "lat": 21.1746165,
+  "lon": 72.8121203,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Shivam, Near New Life Hospital,Godh dod Road",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Krupa Orthopaedic Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6981541210,
+  "lat": 21.1716914,
+  "lon": 72.8163904,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "3rd Floor, Shiv Shakti Shopping Centre, B/S. Raj Empire Multiples, Bharat Road",
+    "addr:postcode": "395003",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "The Rainbow Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6981903598,
+  "lat": 21.1610348,
+  "lon": 72.8118964,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "101-102, Swapnadeep Apts, Opp- Sarvodaya School, Bhatter Char Rasta, Althan",
+    "addr:postcode": "395017",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Maheta Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6982022466,
+  "lat": 21.1824848,
+  "lon": 72.8191316,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "2/1933, Majura Gate",
+    "addr:postcode": "395002",
+    "addr:state": "Gujarat",
+    "amenity": "doctors",
+    "name": "Smt. Dipika and Dr. Hasmukhlal C Vankawala",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6982092244,
+  "lat": 21.1850798,
+  "lon": 72.8204153,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "246 Shankheshwar Complex, Opp Raymond Showroom , Majura Gate",
+    "addr:postcode": "395003",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Netrang Eye Hospital and Laser Centre",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6982527962,
+  "lat": 21.1875073,
+  "lon": 72.8141749,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Shree Hariom Plaza Complex,Nanpura,Timaliawad",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Veragiwala Hospital Critical Care And Diabetes Management Centre",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6983623769,
+  "lat": 21.1889247,
+  "lon": 72.8136505,
+  "tags": {
+    "addr:district": "Valsad",
+    "addr:full": "Athugar Street State Bank Of India Nanpura Surat",
+    "addr:postcode": "396001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Kadhiwala Orthopaedic Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6983660553,
+  "lat": 21.1705221,
+  "lon": 72.7945398,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "33- Sangam Society, City Light Circle, Near Maheshwari Bhavan",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "Nupoor Nursing Home",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6983710471,
+  "lat": 21.1813358,
+  "lon": 72.8188092,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Surat",
+    "addr:postcode": "395003",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Arora Surgical",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6986103032,
+  "lat": 21.1655484,
+  "lon": 72.8137752,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "11 Atop Nagar Socitety Opp Citizen Tower Near Bhatar Char Rasta Bhatar Road",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "Purnima Clinic",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6986279435,
+  "lat": 21.1837790,
+  "lon": 72.8142554,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "C - 191, President Plaza, Near Rto",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Gandhi Ortho-Care and Physiotherapy",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6986376125,
+  "lat": 21.1754812,
+  "lon": 72.8113277,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "F-16, Jolly Sqare, Ram Chowk, Ghod Dod Road",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Vidya Eye Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6986887248,
+  "lat": 21.1650156,
+  "lon": 72.7964173,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "101, Square Point, Near Shakti Dham Mandir, Citylight",
+    "addr:postcode": "395003",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Muskan Children's Hospital - Surat",
+    "source": "OpenGovernmentData",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6987096005,
+  "lat": 21.1755757,
+  "lon": 72.8173413,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "20, Shital Shoping Centre Square, Ground Floor, Near Reliance Fresh, Olf L.B. Cinema, Bhatar Road",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Raj Orthopaedic Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6987941152,
+  "lat": 21.1875854,
+  "lon": 72.8097117,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Surat",
+    "addr:postcode": "395003",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Divyam Hospital, Ring Road",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6987956862,
+  "lat": 21.1753005,
+  "lon": 72.8174901,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "105,106 Shiv Darshan Aptt Near Elbee Talkies Bhatar Road",
+    "addr:postcode": "395003",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "New Pooja Hospital, Surat",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6988329207,
+  "lat": 21.1620053,
+  "lon": 72.8096420,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "1st Floor, Shiv Complex, Opposite Evershine Marbles, Near Bhatar Char Rasta, Udhna-Magdalla Road",
+    "addr:postcode": "395003",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Chakshu Eye Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6988575085,
+  "lat": 21.1850070,
+  "lon": 72.8206927,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "144-147,Shankheshwar Complex, Majuragate Road",
+    "addr:postcode": "395002",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Ketan Children Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6989218850,
+  "lat": 21.1781793,
+  "lon": 72.8202555,
+  "tags": {
+    "addr:city": "surat",
+    "addr:district": "Surat",
+    "addr:full": "Majura Gate",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "addr:street": "Ghod Dhod Road",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "general",
+    "name": "Government Medical College and New Civil  Hospital, Surat",
+    "operator": "Govt Of Gujarat",
+    "operator:type": "government",
+    "source": "OpenGovernmentData",
+    "website": "http://gmcsurat.org"
+  }
+},
+{
+  "type": "node",
+  "id": 7097517439,
+  "lat": 21.1755739,
+  "lon": 72.8176366,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:street": "Bhatar Road",
+    "amenity": "fast_food",
+    "brand": "Domino's",
+    "brand:ks": "ڈومینوز",
+    "brand:pa": "ਡੋਮੀਨੋਜ਼",
+    "brand:ur": "ڈومینوز",
+    "brand:wikidata": "Q839466",
+    "brand:wikipedia": "en:Domino's Pizza",
+    "cuisine": "pizza",
+    "name": "Domino's",
+    "name:ks": "ڈومینوز",
+    "name:pa": "ਡੋਮੀਨੋਜ਼",
+    "name:ur": "ڈومینوز",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7097538095,
+  "lat": 21.1757603,
+  "lon": 72.8090181,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:street": "Adarsh Society, Athwa",
+    "amenity": "fast_food",
+    "brand": "Subway",
+    "brand:pa": "ਸਬਵੇਅ",
+    "brand:ur": "سب وے",
+    "brand:wikidata": "Q244457",
+    "brand:wikipedia": "en:Subway (restaurant)",
+    "cuisine": "sandwich",
+    "name": "Subway",
+    "name:pa": "ਸਬਵੇਅ",
+    "name:ur": "سب وے",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7097547342,
+  "lat": 21.1740069,
+  "lon": 72.7999983,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:housenumber": "First Floor Regent Arcade",
+    "addr:street": "Ghod Dhod Road",
+    "amenity": "fast_food",
+    "brand": "Domino's",
+    "brand:ks": "ڈومینوز",
+    "brand:pa": "ਡੋਮੀਨੋਜ਼",
+    "brand:ur": "ڈومینوز",
+    "brand:wikidata": "Q839466",
+    "brand:wikipedia": "en:Domino's Pizza",
+    "cuisine": "pizza",
+    "name": "Domino's",
+    "name:ks": "ڈومینوز",
+    "name:pa": "ਡੋਮੀਨੋਜ਼",
+    "name:ur": "ڈومینوز",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7097548124,
+  "lat": 21.1750005,
+  "lon": 72.8013232,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:housenumber": "Tribhuvan Complex",
+    "addr:street": "Ghod Dhod Road",
+    "amenity": "restaurant",
+    "brand": "Pizza Hut",
+    "brand:wikidata": "Q191615",
+    "brand:wikipedia": "en:Pizza Hut",
+    "cuisine": "pizza",
+    "name": "Pizza Hut"
+  }
+},
+{
+  "type": "node",
+  "id": 7101013617,
+  "lat": 21.1605377,
+  "lon": 72.7973527,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:housenumber": "Panaas, Athwa",
+    "addr:street": "City Light Road",
+    "amenity": "fuel",
+    "brand": "Indian Oil",
+    "brand:wikidata": "Q1289348",
+    "brand:wikipedia": "en:Indian Oil Corporation",
+    "compressed_air": "yes",
+    "name": "Indian Oil"
+  }
+},
+{
+  "type": "node",
+  "id": 7101300029,
+  "lat": 21.1757550,
+  "lon": 72.8154118,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:housenumber": "near BSNL, IOC Colony",
+    "addr:street": "Ghod Dhod Road",
+    "amenity": "fuel",
+    "brand": "Indian Oil",
+    "brand:wikidata": "Q1289348",
+    "brand:wikipedia": "en:Indian Oil Corporation",
+    "name": "Indian Oil",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7104178126,
+  "lat": 21.1806966,
+  "lon": 72.8200756,
+  "tags": {
+    "amenity": "atm",
+    "name": "State Bank ATM",
+    "operator": "State Bank ATM Jay Prakash Narayan Marg, Main, Opp. Jain Temple, Kailash Nagar, Majura Gate, Surat"
+  }
+},
+{
+  "type": "node",
+  "id": 7104209310,
+  "lat": 21.1629210,
+  "lon": 72.8106064,
+  "tags": {
+    "amenity": "atm",
+    "brand": "State Bank of India",
+    "brand:wikidata": "Q1340361",
+    "name": "State Bank of India",
+    "operator": "State Bank of India",
+    "operator:wikidata": "Q1340361",
+    "short_name": "SBI",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 7104274470,
+  "lat": 21.1865121,
+  "lon": 72.8095669,
+  "tags": {
+    "amenity": "atm",
+    "name": "State Bank ATM",
+    "operator": "State Bank ATM Ring Road, Opposite Jolly Plaza, Chandan Park Co Operative Housing Society,, Athwalines, Athwa Gate, Surat, Gujarat 395001"
+  }
+},
+{
+  "type": "node",
+  "id": 7104377191,
+  "lat": 21.1715028,
+  "lon": 72.8119316,
+  "tags": {
+    "amenity": "atm",
+    "brand": "State Bank of India",
+    "brand:wikidata": "Q1340361",
+    "name": "State Bank of India",
+    "operator": "State Bank of India",
+    "operator:wikidata": "Q1340361",
+    "short_name": "SBI",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 7592471296,
+  "lat": 21.1882210,
+  "lon": 72.7916558,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "401 Eon Square, Next to Shell Petrol Pump, LP Savani Road, Opposite Chroma, Surat",
+    "addr:postcode": "395009",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Garvit ENT Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592471344,
+  "lat": 21.1888250,
+  "lon": 72.7949300,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "401, J9 Center, Near Star Bazaar, Near Adazan Dam, Char Rasta Hazira Road, Adajan, Surat",
+    "addr:postcode": "395009",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "MPJ ICare Laser Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765738,
+  "lat": 21.1749100,
+  "lon": 72.8191756,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Off Prajapati Brahma Marg, Near Akashganga Apartment, Sanskar Nagar, Majura Gate, Surat",
+    "addr:postcode": "395002",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Saachi Children Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765740,
+  "lat": 21.1633137,
+  "lon": 72.8158518,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Dhanral Apartment, Bhatar Road, Gandhi Kutir, Surat",
+    "addr:postcode": "395017",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Bansri Children Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765744,
+  "lat": 21.1745672,
+  "lon": 72.8178094,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Narayan Krupa Apartment, Bhatar Road, Opposite Shreemad Rajchandra Ashram, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Shreeji Multispeciality Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765746,
+  "lat": 21.1703367,
+  "lon": 72.8153523,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Vasudev Arcade, Bharat Road, Dinbandhu Society, Bhatar, Athwa, Surat",
+    "addr:postcode": "395002",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "Sanjivani Physio Care",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765748,
+  "lat": 21.1627025,
+  "lon": 72.7968077,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "B-13, City Light Road, Panas Gam, City Light Town, Athwa, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Jyoti Surgical & General Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765751,
+  "lat": 21.1779692,
+  "lon": 72.7992280,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "3rd Floor, SNS House, Above TBZ Showroom, Near Court Building, Parle Point, Athwa Lines, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Eye Q Super Speciality Eye Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765752,
+  "lat": 21.1756245,
+  "lon": 72.8174438,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "20, 21, 22, Shital Shopping Centre, Ground Floor, Bhatar Road, Surat",
+    "addr:postcode": "395017",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Dhruv Orthopaedic & Surgical Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765753,
+  "lat": 21.1639084,
+  "lon": 72.8171569,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "R. B. Complex, Varachha Road, Opposite Baroda Prestress, Swaminagar Society, Athwa, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Shivam Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765754,
+  "lat": 21.1686700,
+  "lon": 72.7949561,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "M-5, Asconcity Complex, Opposite Maheshwari Bhavan, Citylight, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "dentist",
+    "name": "Shine N Smile Dental Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765758,
+  "lat": 21.1624375,
+  "lon": 72.7998008,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Near Panas Naher, Panas, Athwa, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "description": "Urban Health Centre",
+    "healthcare": "centre",
+    "name": "UHC, Panas",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765759,
+  "lat": 21.1749415,
+  "lon": 72.8060624,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Ghod Dod Road, Opposite Black Jack Theatre, Amarakunj Society, Athwa, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Pujara Eye Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765762,
+  "lat": 21.1718810,
+  "lon": 72.8168130,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "401-408, Rajhans Olympia, Bhatar Road, Surat",
+    "addr:postcode": "395017",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Sethi Hospital and Maternity Home",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765766,
+  "lat": 21.1765574,
+  "lon": 72.8097980,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Ghoddod Road, Near St. Xavier's School, Ram Chowk, Athwa, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Shivjoti Multispeciality Hopsital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765767,
+  "lat": 21.1741042,
+  "lon": 72.8119524,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "99, Shubhashnagar Society, Ghod Dod Road, Near Ram Chowk, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Gokani Rutam Maternity Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765770,
+  "lat": 21.1737699,
+  "lon": 72.7975160,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Kakadiya Complex, 3rd Floor, Near Union Point, Ghod Dod Road, Parle Point, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Vision Eye Super Speciality Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765772,
+  "lat": 21.1764330,
+  "lon": 72.8171386,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Bhavik Apartment, Ghod Dod Road, BSNL Colony, Athwa, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "Lalwala Skin Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765773,
+  "lat": 21.1674094,
+  "lon": 72.7958003,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "D/1-2, Indraprasth Complex, Near Maheshwari Bhavan, City Light Road, City Light Town, Athwa, Surat",
+    "addr:postcode": "395004",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "Miraj Health Care & Nursing Home",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765775,
+  "lat": 21.1650950,
+  "lon": 72.7964540,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "4th Floor, Siddhi Shopping Complex, Opposite Utsav Party Plot, City Light, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Aman Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765776,
+  "lat": 21.1688281,
+  "lon": 72.8092530,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Shop No.A-4, Swami Vivekanand Marg, Canal Road, Jivkor Nagar, Jeevkar Nagar, Athwa, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Dev Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765777,
+  "lat": 21.1643480,
+  "lon": 72.8125640,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Silver Point Complex, F3-F7, S1-S8, Bhatar Road, Opposite Vidya Bharti School, Bhatar, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Sanjivani Hospital & ICCU Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765782,
+  "lat": 21.1791800,
+  "lon": 72.8049530,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "419, Athwa Lines, Shree Nandan Hospital, Arogya Nagar, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Shree Nandan Hospital & Test tube Baby Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765787,
+  "lat": 21.1643872,
+  "lon": 72.8171907,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "1st Floor, Ashapuri Complex, Udhana - Magdalla Road, Bhatar, Surat",
+    "addr:postcode": "395017",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Umiya Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765790,
+  "lat": 21.1778050,
+  "lon": 72.8086510,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "86-A, Athwa Lines, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Adarsh Dental Care & Implant Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765791,
+  "lat": 21.1718065,
+  "lon": 72.8122449,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Jamna Nagar, Subhash Nagar, Athwa, Surat",
+    "addr:postcode": "395008",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Ruta Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765793,
+  "lat": 21.1620390,
+  "lon": 72.8122386,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Althan Road, Uma Bhawan Society, Althan, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Suraj Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765795,
+  "lat": 21.1679200,
+  "lon": 72.7943610,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "G-23-24, Citylight Complex, Opposite Science Center, City Light Road, City Light Town, Athwa, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "Bhutra's Polyclinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765800,
+  "lat": 21.1668930,
+  "lon": 72.7957810,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "3rd Floor, Bhagwati Aasthan House, City Light Road, Athwa, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Agrawal Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765804,
+  "lat": 21.1717655,
+  "lon": 72.8164392,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "1st Floor, Shiv Shakti Complex, Bhatar Road, Near Raj Olympia, Bhatar, Athwa, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Netram Eye Hospital & Corneal Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765807,
+  "lat": 21.1752111,
+  "lon": 72.7944403,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "First Floor, Narmada Apartment, Opposite Ambika Niketan Road, Parle Point, Athwalines, Athwa, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Zankhana Maternity Hospital & Laproscopic Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765809,
+  "lat": 21.1642327,
+  "lon": 72.7958061,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "1st Floor, Shivpooja Complex, Above Bank of Baroda, City Light Road, Beside Utsav Party Plot, City Light Town, Athwa, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Dr. Rohan's Eye Hospital & Laser Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765819,
+  "lat": 21.1673340,
+  "lon": 72.8136304,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "30, Vardhman Complex, Opposite Uma Bhawan, Bhatar Road, Surat",
+    "addr:postcode": "395002",
+    "addr:state": "Gujarat",
+    "amenity": "doctors",
+    "name": "Dr. Jitender Pal Nishal",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765820,
+  "lat": 21.1612647,
+  "lon": 72.8118695,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Bhatar Road, Ishtar Nagar, Uma Bhawan Society, Althan, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "dentist",
+    "name": "Eversmilez Dental Care",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765822,
+  "lat": 21.1625868,
+  "lon": 72.7963341,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "H-16-17, Sajni Complex, Near Naher, City Light Road, Opposite Surya Complex, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Vikas Children Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765826,
+  "lat": 21.1748062,
+  "lon": 72.8116274,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "G2, Shiv Kutir Apartment, Ghod Dod Road, Next to New Life Hospital, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Saaol Heart Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765827,
+  "lat": 21.1655144,
+  "lon": 72.7923757,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "201, Shital Park, Above SBI, Ranisati Mata Road, City light, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "Roots Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765832,
+  "lat": 21.1758100,
+  "lon": 72.8085452,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Ghod Dod Road, Adarsh Society, Athwa, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Chinmaya Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765835,
+  "lat": 21.1651635,
+  "lon": 72.7992379,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "7, Dahiba Park Society, Near Terapanth Bhavan, City Light Road, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "Aakaar Pranic Healing Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765836,
+  "lat": 21.1668250,
+  "lon": 72.7958440,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Bhagwati Ashish 2, Complex, 9, City Light Road, Athwa, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Bombay Multi Speciality Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765841,
+  "lat": 21.1770475,
+  "lon": 72.7976084,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "R/4, Shri Somanath Society, Umra Jakat Naka, Athwa Lines, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Tejas Eye Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765843,
+  "lat": 21.1716397,
+  "lon": 72.8163998,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Shop No 32, Sakar Complex, Sanskar Nagar, Athwa, Surat",
+    "addr:postcode": "395017",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Evergreen Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765845,
+  "lat": 21.1678592,
+  "lon": 72.8214450,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "7, Mangaldas Shopping Center, Near Navjivan Circle, Udhana-Magdala Road, Surat",
+    "addr:postcode": "395017",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "Ashadeep Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765849,
+  "lat": 21.1646810,
+  "lon": 72.8127010,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Silver Point, M/41-51, Bhatar Road, Opposite Vidya Bharti School, Bhatar, Athwa, Surat",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Naveli Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765850,
+  "lat": 21.1799615,
+  "lon": 72.8092075,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Amar Sapna Aparment, Adarsh Society, Nanpura, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Adarsh Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7592765856,
+  "lat": 21.1658560,
+  "lon": 72.8192410,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "57, Udhana - Magdalla Road, Ambika Industrial Society 1, Swaminagar Society, Bhatar, Gandhi Kutir, Surat",
+    "addr:postcode": "395017",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Terapanth Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506721,
+  "lat": 21.1890465,
+  "lon": 72.8157998,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Shreyas Co-Operative Housing Society, Nanpura New Road, Nanpura, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Shreyas Hospital, Nanpura",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506723,
+  "lat": 21.1827570,
+  "lon": 72.8139750,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Ring Road, Opposite Old RTO, Near Vanita Vishram Ground",
+    "addr:postcode": "395007",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "ASG Eye Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506724,
+  "lat": 21.1848285,
+  "lon": 72.8191822,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "22-23, First Floor, Swagat Complex, Beside Torrent , Opposite Sneh-Milan Garden, Vallabh Chowk, Near Green House Apartment, Majura Gate, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Bhavin Eye Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506726,
+  "lat": 21.1842767,
+  "lon": 72.8192932,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Near Vijay Vallabh Chowk (White house), Opposite Swagat Complex, Beside Snehmilan Garden, Sorthiyawadi, Dhanmora, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Trident Hospitals",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506729,
+  "lat": 21.1849010,
+  "lon": 72.8201410,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "A -128 Sankheshwar Complex, Near Hanuman Temple, In Front of White House, Near Majuragate, Surat",
+    "addr:postcode": "395002",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Rahul Hospital & Well Women Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506731,
+  "lat": 21.1873705,
+  "lon": 72.8110804,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Tirupati Plaza, A-1, Sardar Vallabhbhai Regional College Road, Near Collector Office, Kharwawad, Nanpura, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "doctors",
+    "name": "Dr. Garda",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506733,
+  "lat": 21.1835551,
+  "lon": 72.8188328,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "201, Chaptwala House, Near Vasan Eye Care, Majura Gate, Surat",
+    "addr:postcode": "395002",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "Baby Beats Heart Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506743,
+  "lat": 21.1882510,
+  "lon": 72.8130230,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Kharwawad, Nanpura, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Shaishav General Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506747,
+  "lat": 21.1860190,
+  "lon": 72.8123920,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Opposite T & TV High School, Athwa Gate, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Tristar Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506754,
+  "lat": 21.1857700,
+  "lon": 72.8172820,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "67, Kadampally Society, Timaliawad, Nanpura, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Tanish Advanced Orthopaedic & Women's Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506756,
+  "lat": 21.1892220,
+  "lon": 72.8138030,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "1/934- Adgara Street Road, Athugar Street, Behind Central Bank of India, Nanpura, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Niramay Ayurvedic Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506759,
+  "lat": 21.1807480,
+  "lon": 72.8202640,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "303 Vishwakarma Arcade, Opposite New Civil Hospital, Jay Prakash Narayan Marg, Majura Gate, Surat",
+    "addr:postcode": "395002",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Aditya Eye Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506761,
+  "lat": 21.1880022,
+  "lon": 72.8163796,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Nanpura New Road, Timaliawad, Nanpura, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Shreeji Orthopaedic Hospital & Dental Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506769,
+  "lat": 21.1866987,
+  "lon": 72.8100742,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Doctors House, Unapani Road, Lal Darwaja, Surat",
+    "addr:postcode": "395003",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Dr. Odhavji Dhanjibhai Mangukia Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506775,
+  "lat": 21.1854512,
+  "lon": 72.8210952,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "2nd Floor, Seven Square Doctor House, Near Kshetrapal Mandir, Kailash Nagar, Surat",
+    "addr:postcode": "395002",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Aurora ENT Hospital & Dental Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506776,
+  "lat": 21.1814982,
+  "lon": 72.8174949,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Vijay Nagar, Majura Gate, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "building": "hospital",
+    "building:colour": "lightgrey",
+    "building:levels": "5",
+    "building:material": "concrete;glass",
+    "name": "SIDS Hospital & Research Centre",
+    "roof:material": "concrete",
+    "roof:shape": "flat",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506778,
+  "lat": 21.1847936,
+  "lon": 72.8190066,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "G-3 Chunni Wala Bhai Shah Road, Near Char Rasta, Kailash Nagar, Sagrampura, Surat",
+    "addr:postcode": "395002",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Swagat Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506783,
+  "lat": 21.1851770,
+  "lon": 72.8103270,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Surat-Dumas Road, Athwagate, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Care Hospitals",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506786,
+  "lat": 21.1892345,
+  "lon": 72.8155341,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Chowki Street, Timaliawad, Nanpura, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Relish Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506792,
+  "lat": 21.1835333,
+  "lon": 72.8188366,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "1st Floor, Chapatwala House, Near Vasan Eye Care Hospital, Majuragate to Shretraphal Road, Sorthiyawadi, Nanpura, Surat",
+    "addr:postcode": "395003",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "Iconic Heart Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506794,
+  "lat": 21.1820434,
+  "lon": 72.8159040,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Pyramid Point, Ring Road, Beside Krushi Mangal Hall, Vijay Nagar, Majura Gate, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Prizma Eye Care Hospitals",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506795,
+  "lat": 21.1872245,
+  "lon": 72.8105426,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Dhatigara Street, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Dr. Parag Pandya Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506800,
+  "lat": 21.1853827,
+  "lon": 72.8210592,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "305-306, Seven Square Doctor House, Near Kshetrapal Hanuman Mandir, Sagrampura, Surat",
+    "addr:postcode": "395002",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Param Children Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506801,
+  "lat": 21.1838380,
+  "lon": 72.8194230,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Dayalji Ashram Marg, Opposite Ampali Apartment, Kailash Nagar, Majura Gate, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "Leela Health Care",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506810,
+  "lat": 21.1821387,
+  "lon": 72.8146311,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Dr Dhruv Bhatt, Ring Road, Athwa Gate, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "clinic",
+    "name": "Ornate Advanced Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506813,
+  "lat": 21.1864491,
+  "lon": 72.8108413,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "401, Jolly Plaza, Near Athwa Arcade, Navdi Bandar Road, Opposite Police Chowki, Nanpura, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Shreeji Retina Clinic & Eye Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506814,
+  "lat": 21.1860438,
+  "lon": 72.8215013,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Shankhesswar Complex, Symga School Road, Opposite Raymond Showroom, Majuragate, Garden Colony, Sagrampura, Surat",
+    "addr:postcode": "395002",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Laprocare Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506815,
+  "lat": 21.1838864,
+  "lon": 72.8189956,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "Near White House, Opposite Sharda Hospital, Majura Gate, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Contracare Eye Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7598506817,
+  "lat": 21.1812370,
+  "lon": 72.8192340,
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "International Trade Center Building, HG 1-A, Ring Road, Near Radhekrishna Hotel, Majura Gate, Surat",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "name": "Shivam Eye Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7709915542,
+  "lat": 21.1719584,
+  "lon": 72.7919027,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:housenumber": "Shop No 1 To 6, Dharam Palace",
+    "addr:postcode": "395007",
+    "addr:street": "Athwalines Road",
+    "description": "Cosmetics, Hair Care, Skin Care, Personal Care, Hair Accessories, Hair Electronics & Many More...",
+    "name": "Beauty House",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "operator": "Beauty House",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:notes": "yes",
+    "payment:visa": "yes",
+    "shop": "cosmetics",
+    "start_date": "2018-10-19"
+  }
+},
+{
+  "type": "node",
+  "id": 7846556358,
+  "lat": 21.1856424,
+  "lon": 72.8097318,
+  "tags": {
+    "addr:city": "surat",
+    "addr:housenumber": "5 neel gagan apt",
+    "addr:postcode": "395001",
+    "addr:street": "Athwalines Road",
+    "air_conditioning": "yes",
+    "amenity": "cafe",
+    "capacity": "20",
+    "cuisine": "dessert",
+    "delivery": "yes",
+    "description": "We serve not just shakes, but the healthy shakes. Our shakes are pure milk based, no ice creams\nor ice is used and that differentiates us.",
+    "email": "tsmindia201403@gmail.com",
+    "image": "https://scontent.famd1-2.fna.fbcdn.net/v/t1.0-9/p960x960/32105524_188717165277051_5554978681941655552_o.jpg?_nc_cat=111&_nc_sid=85a577&_nc_ohc=YhzdJvfkPQUAX-NmdsH&_nc_ht=scontent.famd1-2.fna&tp=6&oh=2ddc12f3c6c9302baea12b2d4f0cba9b&oe=5F6D4DA1",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "the shake maker",
+    "opening_hours": "Mo-Su 11:00-23:00",
+    "opening_hours:covid19": "Mo-Fr 11:00-22:00",
+    "outdoor_seating": "yes",
+    "payment:cards": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7902869993,
+  "lat": 21.1776258,
+  "lon": 72.8210424,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395001",
+    "addr:street": "Governmemt Medical College",
+    "leisure": "park",
+    "name": "Kitchen Garden",
+    "operator": "Community Medicine Dept"
+  }
+},
+{
+  "type": "node",
+  "id": 7944685690,
+  "lat": 21.1870443,
+  "lon": 72.8193423,
+  "tags": {
+    "construction:public_transport": "station",
+    "construction:railway": "station",
+    "construction:station": "subway",
+    "construction:subway": "yes",
+    "layer": "2",
+    "name": "Kadarsha Ni Nal",
+    "network": "Surat Metro Red Line",
+    "opening_date": "2027-12",
+    "operator": "GMRC",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7944686516,
+  "lat": 21.1809637,
+  "lon": 72.8183933,
+  "tags": {
+    "check_date": "2026-03-08",
+    "construction:public_transport": "station",
+    "construction:railway": "station",
+    "construction:station": "subway",
+    "construction:subway": "yes",
+    "layer": "2",
+    "name": "Majura Gate",
+    "network": "Surat Metro",
+    "opening_date": "2027-12",
+    "operator": "GMRC",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7944686610,
+  "lat": 21.1875752,
+  "lon": 72.8006090,
+  "tags": {
+    "construction:public_transport": "station",
+    "construction:railway": "station",
+    "construction:station": "subway",
+    "construction:subway": "yes",
+    "name": "Badri Narayan Temple",
+    "network": "Surat Metro Green Line",
+    "opening_date": "2027-12",
+    "operator": "GMRC",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7944686902,
+  "lat": 21.1708668,
+  "lon": 72.8158508,
+  "tags": {
+    "construction:public_transport": "station",
+    "construction:railway": "station",
+    "construction:station": "subway",
+    "construction:subway": "yes",
+    "layer": "2",
+    "name": "Rupali Canal",
+    "name:gu": "રૂપાલી કેનાલ",
+    "network": "Surat Metro Red Line",
+    "opening_date": "2027-12",
+    "operator": "GMRC",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7944687002,
+  "lat": 21.1619549,
+  "lon": 72.8116873,
+  "tags": {
+    "construction:public_transport": "station",
+    "construction:railway": "station",
+    "construction:station": "subway",
+    "construction:subway": "yes",
+    "layer": "2",
+    "name": "Althan Tenament",
+    "network": "Surat Metro Red Line",
+    "opening_date": "2027-12",
+    "operator": "GMRC",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7944687322,
+  "lat": 21.1846971,
+  "lon": 72.8079714,
+  "tags": {
+    "construction:public_transport": "station",
+    "construction:railway": "station",
+    "construction:station": "subway",
+    "construction:subway": "yes",
+    "name": "Athwa Chopati",
+    "network": "Surat Metro Green Line",
+    "opening_date": "2027-12",
+    "operator": "GMRC",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8279778700,
+  "lat": 21.1737070,
+  "lon": 72.7931041,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395007",
+    "addr:street": "Athwalines Road",
+    "clothes": "women;men",
+    "name": "fabindia",
+    "organic": "yes",
+    "payment:cash": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "clothes",
+    "website": "https://www.fabindia.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8519862707,
+  "lat": 21.1773139,
+  "lon": 72.8012332,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Hogspot"
+  }
+},
+{
+  "type": "node",
+  "id": 8519862709,
+  "lat": 21.1722216,
+  "lon": 72.8089338,
+  "tags": {
+    "name": "Miranagar Society",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 8519862710,
+  "lat": 21.1706559,
+  "lon": 72.8078476,
+  "tags": {
+    "name": "Nandavan Society",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 8519862711,
+  "lat": 21.1710736,
+  "lon": 72.8068632,
+  "tags": {
+    "name": "Green Avenue Apartments",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9350685682,
+  "lat": 21.1760240,
+  "lon": 72.8113217,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:housenumber": "G 209 Shiv Shakti Shopping complex",
+    "addr:postcode": "395007",
+    "addr:street": "Ghod Dhod Road",
+    "name": "V S Antique and Nursery",
+    "opening_hours": "Mo-Fr 09:00-17:00",
+    "operator": "Vikas Sabhaya",
+    "payment:cards": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:visa": "yes",
+    "phone": "+919033346526",
+    "shop": "antiques"
+  }
+},
+{
+  "type": "node",
+  "id": 9565436873,
+  "lat": 21.1642031,
+  "lon": 72.7943631,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:housenumber": "Crafts Fiesta Handicrafts studios, LG5, Maharaja arcade,",
+    "addr:postcode": "395007",
+    "addr:street": "Agrasen Bhavan Road",
+    "air_conditioning": "yes",
+    "craft": "handicraft",
+    "description": "Handicrafts Designing studios catering to personalized, customized creations for social, family events décor, interior décor, gifting, wellness ritualistic and fashion accessories",
+    "ele": "-2",
+    "email": "craftsfiesta@zohomail.com",
+    "image": "https://www.facebook.com/photo/?fbid=1662450893891008&set=p.1662450893891008",
+    "internet_access": "wlan",
+    "internet_access:ssid": "Crafts Fiesta Handicrafts Studios",
+    "level": "-1",
+    "name": "Crafts FIesta Handicrafts Studios",
+    "natural": "shrub",
+    "note": "This place is eager to welcome your visit through prior appointment via WhatsApp communication.",
+    "opening_hours": "Mo-Fr 10:00-18:00",
+    "operator": "Vaishali Prateek Nayak",
+    "phone": "+91 9374601500",
+    "website": "https://www.facebook.com/craftsfiestasurat",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 10259384293,
+  "lat": 21.1741161,
+  "lon": 72.7934339,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:district": "Surat",
+    "addr:housenumber": "M1",
+    "addr:postcode": "395007",
+    "addr:street": "Manav Mandir, Parle Point Circle",
+    "brand": "TASTA",
+    "clothes": "fashion;wedding;women;men",
+    "description": "|| Classical Indian Fashion ||",
+    "email": "publicrealtions@tasta.in",
+    "image": "https://www.google.com/maps/uv?pb=!1s0x3be04df2147780f9%3A0x13e576f8e2e5b3ce!5stasta!15sCgIgARICEAE&imagekey=!1e10!2sAF1QipOvgrV9xhlX-O-SI5DsWco2DsieE04K5obzB46K",
+    "name": "TASTA",
+    "opening_hours": "Mo-Su 11:00-22:00",
+    "operator": "TASTA",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:upi": "yes",
+    "phone": "+918849898552",
+    "shop": "clothes",
+    "start_date": "2018-06-01",
+    "website": "https://www.tasta.in/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10900902395,
+  "lat": 21.1752369,
+  "lon": 72.8186356,
+  "tags": {
+    "addr:housenumber": "702 Aakashdeep Apartment",
+    "check_date:currency:XBT": "2023-02-26",
+    "currency:XBT": "yes",
+    "email": "karanjbhatia@gmail.com",
+    "name": "KBX Ads + Ideas + Writing + Design + Video",
+    "office": "graphic_design",
+    "opening_hours": "24/7",
+    "phone": "+919408710492"
+  }
+},
+{
+  "type": "node",
+  "id": 10959293201,
+  "lat": 21.1687072,
+  "lon": 72.7947646,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:housenumber": "10, Ascon CIty",
+    "addr:postcode": "395007",
+    "addr:street": "City Light Road",
+    "description": "Maiora Diamonds is an esteemed online retailer offering a captivating collection of lab-grown diamond necklaces. With a focus on ethically sourced and environmentally friendly jewelry,",
+    "name": "Maiora Diamonds",
+    "opening_hours": "Mo-Sa 08:00-18:00",
+    "operator": "Maiora Diamonds",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+91 97253 32266",
+    "shop": "jewelry",
+    "website": "https://www.maioradiamonds.in/lab-grown-diamond-necklace"
+  }
+},
+{
+  "type": "node",
+  "id": 11205007738,
+  "lat": 21.1625024,
+  "lon": 72.8175717,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:housenumber": "1/3",
+    "addr:postcode": "395017",
+    "addr:street": "Gandhi Nagar Soc, Madhav Baug",
+    "contact:instagram": "www.instagram.com/navinvsuthar",
+    "name": "Shree Mahaveer Interior Art",
+    "name:gu": "શ્રી મહાવીર ઈન્ટીરીયર આર્ટ",
+    "name:hi": "श्री महावीर इंटीरियर आर्ट",
+    "opening_hours": "Mo-Sa 09:00-20:00",
+    "operator": "Navin Suthar",
+    "phone": "+919558188808",
+    "shop": "interior_decoration",
+    "website": "https://www.smia.in/"
+  }
+},
+{
+  "type": "node",
+  "id": 12545883249,
+  "lat": 21.1712506,
+  "lon": 72.7908531,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:district": "Surat",
+    "addr:housenumber": "229-230",
+    "addr:postcode": "395007",
+    "addr:street": "Ghod-dod road, athwa, Surat.",
+    "name": "Elite Fashion Institute",
+    "office": "educational_institution",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "phone": "+91 9104193033",
+    "short_name": "EFI",
+    "website": "https://efisurat.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 12649651554,
+  "lat": 21.1620493,
+  "lon": 72.7932639,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:district": "Surat",
+    "addr:housenumber": "26",
+    "addr:postcode": "395007",
+    "addr:street": "26, Meghna Row House, City Light Town,",
+    "internet_access": "no",
+    "name": "Dog & The Bone",
+    "opening_hours": "Mo-Su 09:00-19:00",
+    "operator": "Dimple & Niraj",
+    "operator:type": "private",
+    "outdoor_seating": "no",
+    "payment:app": "yes",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "shop": "bakery",
+    "website": "https://www.instagram.com/dog_and_the_bone/?hl=en"
+  }
+},
+{
+  "type": "node",
+  "id": 12649682207,
+  "lat": 21.1677597,
+  "lon": 72.7949752,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:district": "Surat",
+    "addr:housenumber": "603 DivyaJyot Apartment",
+    "addr:postcode": "395007",
+    "addr:street": "City Light MAin Road, Besides CityLight Shopping Centre",
+    "amenity": "social_facility",
+    "email": "happy29dubey@gmail.com",
+    "name": "Happy Dubey",
+    "operator": "Happy Dubey",
+    "operator:type": "private",
+    "social_facility": "advice",
+    "social_facility:for": "community"
+  }
+},
+{
+  "type": "node",
+  "id": 13098057936,
+  "lat": 21.1832574,
+  "lon": 72.8185906,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:district": "Surat",
+    "addr:housenumber": "Shri",
+    "addr:postcode": "395002",
+    "addr:street": "Surat Sorathia Rami Mali Panch Ni Vadi, Majura Gate",
+    "amenity": "community_centre",
+    "community_centre": "cultural_centre",
+    "description": "Sorathia Yuvak Mandal is a prominent cultural organization based in Surat, Gujarat, dedicated exclusively to the celebration of Ganesh Utsav. Each year, we organize one of the city's most admired and artistically crafted Ganesh pandals, attracting thousan",
+    "email": "sym.ganeshutsav@gmail.com",
+    "image": "https://drive.google.com/file/d/1H3TL_2vdIrYaX8wX0UWGGRCW4Q7HWafT/view?usp=drive_link",
+    "name": "Sorathia Yuvak Mandal",
+    "opening_hours": "Mo-Sa 10:00-19:00",
+    "operator": "SYM",
+    "operator:type": "community",
+    "short_name": "SYM",
+    "website": "https://www.instagram.com/sorathia_yuvak_mandal_/?hl=en"
+  }
+},
+{
+  "type": "node",
+  "id": 13130294281,
+  "lat": 21.1741867,
+  "lon": 72.7955727,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:district": "Surat",
+    "addr:housenumber": "AV SONS",
+    "addr:postcode": "395007",
+    "addr:street": "Parel point Flyover",
+    "name": "A.V.SONS",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:google_pay": "yes",
+    "payment:mastercard": "yes",
+    "phone": "09099747999",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13238997701,
+  "lat": 21.1774865,
+  "lon": 72.8193593,
+  "tags": {
+    "addr:postcode": "395001",
+    "addr:street": "Majura Gate Flyover",
+    "amenity": "doctors",
+    "name": "Professor bunglows"
+  }
+},
+{
+  "type": "node",
+  "id": 13629719905,
+  "lat": 21.1861257,
+  "lon": 72.7925147,
+  "tags": {
+    "construction:railway": "station",
+    "layer": "2",
+    "name": "Aquarium",
+    "network": "Surat Metro Green Line",
+    "opening_date": "2027-12",
+    "operator": "GMRC",
+    "public_transport": "station",
+    "railway": "construction",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13749460456,
+  "lat": 21.1658610,
+  "lon": 72.7956865,
+  "tags": {
+    "addr:city": "Surat",
+    "addr:district": "Surat",
+    "addr:housenumber": "Shop No. 8, 1st Floor, Prasham Apartment, Opposite Lavanya Market, City Light Town, Athwa",
+    "addr:postcode": "395007",
+    "addr:street": "City Light Road",
+    "air_conditioning": "yes",
+    "contact:facebook": "https://www.facebook.com/pixeltattoosurat",
+    "contact:instagram": "https://www.instagram.com/pixeltattoos",
+    "description": "Professional tattoo studio in Surat specializing in custom, minimalist, fine line & cover-up tattoos. Clean and hygienic tattoo shop with detailed consultations. City Light, Athwa, Surat. Contact us to book your free tattoo consultation.",
+    "email": "pixeltattoos.in@gmail.com",
+    "internet_access": "yes",
+    "mobile": "+91-76968-70470",
+    "name": "Pixel Tattoo",
+    "opening_hours": "Mo-Su 11:00-21:00",
+    "operator": "Dheyur",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:google_pay": "yes",
+    "payment:upi": "yes",
+    "payment:visa": "yes",
+    "phone": "+91-769-687-0470",
+    "piercing": "yes",
+    "shop": "tattoo",
+    "website": "https://pixeltattoos.in/"
+  }
+},
+{
+  "type": "node",
+  "id": 13917736715,
+  "lat": 21.1855500,
+  "lon": 72.8095623,
+  "tags": {
+    "amenity": "fast_food",
+    "check_date": "2026-06-07",
+    "name": "Dairy Corner & Fast Food"
+  }
+},
+{
+  "type": "node",
+  "id": 13917736716,
+  "lat": 21.1855930,
+  "lon": 72.8096437,
+  "tags": {
+    "amenity": "fast_food",
+    "check_date": "2026-06-07",
+    "name": "Belgian Waffles"
+  }
+},
+{
+  "type": "node",
+  "id": 13971853209,
+  "lat": 21.1752457,
+  "lon": 72.8049974,
+  "tags": {
+    "amenity": "restaurant",
+    "check_date": "2026-06-28",
+    "name": "Simply South By Taste Of Bhagwati"
+  }
+},
+{
+  "type": "node",
+  "id": 14044960566,
+  "lat": 21.1689845,
+  "lon": 72.8117903,
+  "tags": {
+    "addr:city": "surat",
+    "addr:housenumber": "D-24,",
+    "addr:postcode": "395002",
+    "addr:street": "Swami Vivekananda Garden, Poonam Nagar, Bhatar, Athwa, Surat, Gujarat",
+    "amenity": "ice_cream",
+    "name": "Jagruti stores",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 35377030,
+  "center": {
+    "lat": 21.1766182,
+    "lon": 72.8011025
+  },
+  "tags": {
+    "leisure": "stadium",
+    "name": "Pandit Dindayal Upadhyay Indoor Stadium",
+    "name:etymology:wikidata": "Q3631426"
+  }
+},
+{
+  "type": "way",
+  "id": 135967766,
+  "center": {
+    "lat": 21.1831016,
+    "lon": 72.8123518
+  },
+  "tags": {
+    "landuse": "commercial",
+    "name": "Vanita Vishram Ground"
+  }
+},
+{
+  "type": "way",
+  "id": 135967792,
+  "center": {
+    "lat": 21.1831825,
+    "lon": 72.8108659
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Vanita Vishram School"
+  }
+},
+{
+  "type": "way",
+  "id": 135967841,
+  "center": {
+    "lat": 21.1843620,
+    "lon": 72.8089041
+  },
+  "tags": {
+    "addr:district": "Surat",
+    "addr:full": "24, Athwalines, Opp K P College Of Commerce",
+    "addr:postcode": "395001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "name": "Adventist Wockhardt Heart Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "way",
+  "id": 150694694,
+  "center": {
+    "lat": 21.1633225,
+    "lon": 72.7852350
+  },
+  "tags": {
+    "alt_name": "NIT Surat",
+    "amenity": "university",
+    "name": "Sardar Vallabhbhai National Institute of Technology",
+    "name:etymology:wikidata": "Q9455",
+    "old_name": "Sardar Vallabhbhai Regional College of Engineering and Technology",
+    "wikidata": "Q7423738",
+    "wikimedia_commons": "Category:Sardar Vallabhbhai National Institute of Technology, Surat",
+    "wikipedia": "en:Sardar Vallabhbhai National Institute of Technology, Surat"
+  }
+},
+{
+  "type": "way",
+  "id": 257385906,
+  "center": {
+    "lat": 21.1851410,
+    "lon": 72.8064716
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Nehru Udyan",
+    "name:etymology:wikidata": "Q1047"
+  }
+},
+{
+  "type": "way",
+  "id": 257385979,
+  "center": {
+    "lat": 21.1832202,
+    "lon": 72.8045264
+  },
+  "tags": {
+    "name": "Jilla Seve Sadan",
+    "name:hi": "Jilla Seve Sadan",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 257387303,
+  "center": {
+    "lat": 21.1858168,
+    "lon": 72.8115396
+  },
+  "tags": {
+    "amenity": "childcare",
+    "name": "Yateem Kana"
+  }
+},
+{
+  "type": "way",
+  "id": 257584715,
+  "center": {
+    "lat": 21.1856516,
+    "lon": 72.8093470
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Dhiraj sons",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 257604991,
+  "center": {
+    "lat": 21.1759542,
+    "lon": 72.8056231
+  },
+  "tags": {
+    "amenity": "library",
+    "building": "yes",
+    "name": "Narmad Library"
+  }
+},
+{
+  "type": "way",
+  "id": 275847822,
+  "center": {
+    "lat": 21.1816998,
+    "lon": 72.8108584
+  },
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395001",
+    "addr:street": "RK Desai Marg",
+    "amenity": "hospital",
+    "building:levels": "4",
+    "healthcare": "hospital",
+    "name": "Metas of Seventh Day Adventist"
+  }
+},
+{
+  "type": "way",
+  "id": 275847823,
+  "center": {
+    "lat": 21.1821713,
+    "lon": 72.8087360
+  },
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395001",
+    "addr:street": "RK Desai Marg",
+    "amenity": "college",
+    "name": "Sarvajanik College of Engineering and Technology"
+  }
+},
+{
+  "type": "way",
+  "id": 275853522,
+  "center": {
+    "lat": 21.1822011,
+    "lon": 72.8052232
+  },
+  "tags": {
+    "leisure": "sports_centre",
+    "name": "Surat Tennis Club (STC)"
+  }
+},
+{
+  "type": "way",
+  "id": 275854756,
+  "center": {
+    "lat": 21.1751219,
+    "lon": 72.8100662
+  },
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395001",
+    "addr:street": "Ghod Dhod Road",
+    "amenity": "school",
+    "building:levels": "4",
+    "name": "St. Xaviers School"
+  }
+},
+{
+  "type": "way",
+  "id": 361364018,
+  "center": {
+    "lat": 21.1628467,
+    "lon": 72.7899893
+  },
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395007",
+    "addr:street": "SVNIT campus",
+    "building": "dormitory",
+    "building:levels": "9",
+    "internet_access": "wlan",
+    "name": "H- 13 Swami Vivekanand Bhavan",
+    "smoking": "no",
+    "website": "https://www.svnit.ac.in",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 405799864,
+  "center": {
+    "lat": 21.1669449,
+    "lon": 72.8104132
+  },
+  "tags": {
+    "leisure": "swimming_pool",
+    "name": "Ashirwad palace",
+    "sport": "swimming",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 426004983,
+  "center": {
+    "lat": 21.1891222,
+    "lon": 72.7940315
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Kavi Kalapi Garden",
+    "name:etymology:wikidata": "Q2727327"
+  }
+},
+{
+  "type": "way",
+  "id": 470295438,
+  "center": {
+    "lat": 21.1694735,
+    "lon": 72.8123815
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Swami Vivekananda Park",
+    "name:etymology:wikidata": "Q47478"
+  }
+},
+{
+  "type": "way",
+  "id": 470296064,
+  "center": {
+    "lat": 21.1719230,
+    "lon": 72.8117304
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Shivaji Park"
+  }
+},
+{
+  "type": "way",
+  "id": 478769754,
+  "center": {
+    "lat": 21.1607814,
+    "lon": 72.8160624
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "works",
+    "name": "Beghani dying"
+  }
+},
+{
+  "type": "way",
+  "id": 552624062,
+  "center": {
+    "lat": 21.1795896,
+    "lon": 72.8198496
+  },
+  "tags": {
+    "addr:housenumber": "surat",
+    "addr:postcode": "395001",
+    "addr:street": "Majura gate",
+    "amenity": "hospital",
+    "building": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "New Civil Hospital",
+    "operator": "Surat Municipal Corporation"
+  }
+},
+{
+  "type": "way",
+  "id": 563382160,
+  "center": {
+    "lat": 21.1686080,
+    "lon": 72.7947366
+  },
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395007",
+    "addr:street": "City Light Road",
+    "landuse": "commercial",
+    "name": "Ascon City Complex"
+  }
+},
+{
+  "type": "way",
+  "id": 563382161,
+  "center": {
+    "lat": 21.1680122,
+    "lon": 72.7944147
+  },
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395007",
+    "building": "commercial",
+    "building:levels": "5",
+    "description": "Mainly filled with tuition classes for students till class 12th",
+    "name": "CityLight Complex",
+    "smoking": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 563383131,
+  "center": {
+    "lat": 21.1751180,
+    "lon": 72.7925509
+  },
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395007",
+    "amenity": "school",
+    "description": "English and Gujrati Medium School for Students from Jr. Kg till 12th Grade",
+    "name": "C.C Shah Sarvajanik English High School"
+  }
+},
+{
+  "type": "way",
+  "id": 750001180,
+  "center": {
+    "lat": 21.1899970,
+    "lon": 72.8007116
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Morarji Desai Garden",
+    "name:etymology:wikidata": "Q218661"
+  }
+},
+{
+  "type": "way",
+  "id": 813452340,
+  "center": {
+    "lat": 21.1865740,
+    "lon": 72.8109122
+  },
+  "tags": {
+    "addr:city": "surat",
+    "addr:district": "Gujarat",
+    "addr:housenumber": "517, Jolly Plaza",
+    "addr:postcode": "395001",
+    "addr:street": "Athwagate",
+    "building": "yes",
+    "building:colour": "lightgrey",
+    "building:levels": "6",
+    "building:material": "metal_plates;glass",
+    "consulting": "study_abroad_consultancy;educational_consultant;ielts_classes;toefl_classes;pte_classes;visitor_visa;business_visa;student_visa_consultant",
+    "name": "People's Overseas",
+    "office": "consulting",
+    "opening_hours": "Mo-Su 10:00-19:00",
+    "roof:material": "concrete",
+    "roof:shape": "flat",
+    "website": "https://peoplesoverseas.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 893278742,
+  "center": {
+    "lat": 21.1702083,
+    "lon": 72.7946273
+  },
+  "tags": {
+    "addr:city": "Surat",
+    "addr:housenumber": "44",
+    "addr:postcode": "395007",
+    "addr:street": "Sangam Society, City Light Road, Opp. Science Center",
+    "building": "kindergarten",
+    "building:levels": "1",
+    "description": "Nursery and Playgroup School for kids",
+    "name": "Pinkan Blue Preschool Surat"
+  }
+},
+{
+  "type": "way",
+  "id": 893282694,
+  "center": {
+    "lat": 21.1699366,
+    "lon": 72.7946561
+  },
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395007",
+    "addr:street": "City Light Road",
+    "amenity": "bank",
+    "atm": "yes",
+    "building": "yes",
+    "drive_through": "no",
+    "name": "The Sarvodaya Sahkari Bank Ltd.",
+    "opening_hours": "Mo-Fr 10:00-16:30"
+  }
+},
+{
+  "type": "way",
+  "id": 893282697,
+  "center": {
+    "lat": 21.1690962,
+    "lon": 72.7947791
+  },
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395007",
+    "addr:street": "TP 4, FP 42, City Light Rd, City Light Town,",
+    "amenity": "fuel",
+    "brand": "HP",
+    "fuel:cng": "yes",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:petrol": "yes",
+    "name": "HPCL Petrol Pump",
+    "self_service": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 1001169978,
+  "center": {
+    "lat": 21.1625524,
+    "lon": 72.7946217
+  },
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395007",
+    "leisure": "park",
+    "name": "SMC Garden"
+  }
+},
+{
+  "type": "way",
+  "id": 1001169979,
+  "center": {
+    "lat": 21.1633104,
+    "lon": 72.7943606
+  },
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395007",
+    "addr:street": "Agrasen Bhavan Road",
+    "amenity": "events_venue",
+    "building": "yes",
+    "name": "Agrasen Bhavan"
+  }
+},
+{
+  "type": "way",
+  "id": 1001169980,
+  "center": {
+    "lat": 21.1622050,
+    "lon": 72.7956494
+  },
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395007",
+    "addr:street": "Agrasen Bhavan Road",
+    "building": "residential",
+    "name": "Sweet House Complex"
+  }
+},
+{
+  "type": "way",
+  "id": 1049565139,
+  "center": {
+    "lat": 21.1728247,
+    "lon": 72.7963520
+  },
+  "tags": {
+    "building": "construction",
+    "name": "Construction Site"
+  }
+},
+{
+  "type": "way",
+  "id": 1097974455,
+  "center": {
+    "lat": 21.1646852,
+    "lon": 72.8097868
+  },
+  "tags": {
+    "landuse": "residential",
+    "name": "Heavenly Heights",
+    "residential": "apartments"
+  }
+},
+{
+  "type": "way",
+  "id": 1449669407,
+  "center": {
+    "lat": 21.1771933,
+    "lon": 72.8021910
+  },
+  "tags": {
+    "amenity": "school",
+    "education": "school",
+    "name": "Lourdes Convent High School"
+  }
+},
+{
+  "type": "way",
+  "id": 1449669409,
+  "center": {
+    "lat": 21.1779779,
+    "lon": 72.8036194
+  },
+  "tags": {
+    "landuse": "recreation_ground",
+    "name": "Athwa Party Plot"
+  }
+},
+{
+  "type": "way",
+  "id": 1449671334,
+  "center": {
+    "lat": 21.1782967,
+    "lon": 72.7929600
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Shree Ambaji Mandir Surat",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "way",
+  "id": 1449671335,
+  "center": {
+    "lat": 21.1771129,
+    "lon": 72.7898475
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Marriot Hotel Surat",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1449674082,
+  "center": {
+    "lat": 21.1801327,
+    "lon": 72.8027537
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "Police Parade Ground"
+  }
+},
+{
+  "type": "way",
+  "id": 1449674083,
+  "center": {
+    "lat": 21.1798152,
+    "lon": 72.8048673
+  },
+  "tags": {
+    "amenity": "college",
+    "education": "college",
+    "name": "Sir KP Commerce College Ground"
+  }
+},
+{
+  "type": "way",
+  "id": 1449674896,
+  "center": {
+    "lat": 21.1791249,
+    "lon": 72.8037006
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "Mahila Police Station"
+  }
+},
+{
+  "type": "way",
+  "id": 1449675683,
+  "center": {
+    "lat": 21.1840405,
+    "lon": 72.8044881
+  },
+  "tags": {
+    "building": "yes",
+    "club": "yes",
+    "name": "Surat Officers Gymkhana"
+  }
+},
+{
+  "type": "way",
+  "id": 1501976697,
+  "center": {
+    "lat": 21.1660056,
+    "lon": 72.7961654
+  },
+  "tags": {
+    "addr:city": "Surat",
+    "addr:district": "Surat",
+    "addr:housenumber": "18",
+    "addr:postcode": "395007",
+    "addr:street": "City Light Road",
+    "building": "retail",
+    "building:colour": "Grey",
+    "building:levels": "5",
+    "building:levels:underground": "2",
+    "name": "Lavanya Market",
+    "smoking": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 1541429668,
+  "center": {
+    "lat": 21.1766891,
+    "lon": 72.7973896
+  },
+  "tags": {
+    "addr:city": "Surat",
+    "addr:district": "Gujarat",
+    "addr:street": "Athwalines Road",
+    "building": "college",
+    "building:levels": "3",
+    "name": "BRCM College of BBA"
+  }
+},
+{
+  "type": "relation",
+  "id": 5379720,
+  "center": {
+    "lat": 21.1618475,
+    "lon": 72.7903696
+  },
+  "tags": {
+    "addr:city": "Surat",
+    "addr:postcode": "395007",
+    "addr:street": "SVNIT Campus",
+    "building": "dormitory",
+    "building:levels": "2",
+    "internet_access": "wlan",
+    "name": "Nehru Bhavan",
+    "smoking": "no",
+    "type": "multipolygon",
+    "wheelchair": "no"
+  }
+}
+
+  ]
+}

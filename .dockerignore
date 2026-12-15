@@ -1,0 +1,10 @@
+.git
+.DS_Store
+data/
+tools/
+README.md
+deploy.json
+*.mp4
+*.webm
+.env
+.env.*
